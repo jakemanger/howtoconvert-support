@@ -142,7 +142,7 @@ jobs:
           "$ROOT/ffmpeg" -v error -i sample.jpg -y sample.png
           "$ROOT/ffmpeg" -v error -i sample.mp4 -c:v libvpx-vp9 -deadline realtime -c:a libopus -y sample.webm
           "$ROOT/ffmpeg" -v error -i sample.mp4 -vn -c:a libmp3lame -y sample.mp3
-          "$ROOT/ffprobe" -v error -show_entries stream=codec_name,width,height -of compact sample.png sample.webm sample.mp3
+          for made in sample.png sample.webm sample.mp3; do "$ROOT/ffprobe" -v error -show_entries stream=codec_name,width,height -of compact "$made"; done
           file sample.jpg sample.png
           ls -l sample.*
       - uses: actions/upload-artifact@v4
