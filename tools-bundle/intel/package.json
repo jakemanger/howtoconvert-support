@@ -7,7 +7,8 @@
     "tex"
   ],
   "builds": {
-    "ffmpeg": "48774086203"
+    "ffmpeg": "48774086203",
+    "magick": "48781062703"
   },
   "downloadUrlFixes": {
     "libreoffice/windows_x86_64": "https://downloadarchive.documentfoundation.org/libreoffice/old/26.2.6.3/win/x86_64/LibreOffice_26.2.6.3_Win_x86-64.msi"
