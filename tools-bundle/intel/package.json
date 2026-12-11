@@ -1,4 +1,13 @@
 {
-  "tools": ["ffmpeg", "magick", "pandoc", "libreoffice", "tex"],
-  "builds": {}
+  "tools": [
+    "ffmpeg",
+    "magick",
+    "pandoc",
+    "libreoffice",
+    "tex"
+  ],
+  "builds": {},
+  "downloadUrlFixes": {
+    "libreoffice/windows_x86_64": "https://downloadarchive.documentfoundation.org/libreoffice/old/26.2.6.3/win/x86_64/LibreOffice_26.2.6.3_Win_x86-64.msi"
+  }
 }

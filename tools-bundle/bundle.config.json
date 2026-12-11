@@ -19,7 +19,7 @@
       "sha256": "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
     },
     "libreoffice-windows-original": {
-      "url": "https://download.documentfoundation.org/libreoffice/stable/26.2.6/win/x86_64/LibreOffice_26.2.6_Win_x86-64.msi",
+      "url": "https://downloadarchive.documentfoundation.org/libreoffice/old/26.2.6.3/win/x86_64/LibreOffice_26.2.6.3_Win_x86-64.msi",
       "filename": "LibreOffice_26.2.6_Win_x86-64.msi",
       "sha256": "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
     },

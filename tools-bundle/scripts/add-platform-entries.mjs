@@ -3,12 +3,17 @@
 // anything already in it, so existing installs see byte-identical entries.
 //
 //   node add-platform-entries.mjs add PUBLISHED_DIR ADDITIONS.json OUT_DIR --platform mac_x86_64 --public-key KEY
+//     [--set-download-url TOOL/PLATFORM=URL]…
 //   node add-platform-entries.mjs verify DIR --public-key KEY
 //
 // PUBLISHED_DIR holds the live manifest.json and manifest.json.sig. Its
 // signature is checked first. ADDITIONS.json is a manifest from build-bundle.mjs
 // for the new platform only. The result is unsigned; sign it with
 // sign-manifest.mjs and check it with `verify`.
+//
+// --set-download-url replaces the downloadUrl of one published entry, for a
+// vendor that moved the same file; it is the only published value that may
+// change, and the caller checks the new link serves the recorded bytes.
 import { createPublicKey, verify } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import fs from 'node:fs/promises';
@@ -34,16 +39,17 @@ async function verifiedManifest(directory, publicKey) {
   return bytes;
 }
 
-// Every value in `before` must be present and identical in `after`.
-function unchanged(before, after, where = 'manifest') {
+// Every value in `before` must be present and identical in `after`, except the
+// paths in `allowed`.
+function unchanged(before, after, where = 'manifest', allowed = new Set()) {
   if (before === null || typeof before !== 'object' || Array.isArray(before)) {
-    if (!isDeepStrictEqual(before, after)) throw new Error(`${where} changed`);
+    if (!allowed.has(where) && !isDeepStrictEqual(before, after)) throw new Error(`${where} changed`);
     return;
   }
   if (after === null || typeof after !== 'object' || Array.isArray(after)) throw new Error(`${where} changed type`);
   for (const [key, value] of Object.entries(before)) {
     if (!(key in after)) throw new Error(`${where}.${key} was removed`);
-    unchanged(value, after[key], `${where}.${key}`);
+    unchanged(value, after[key], `${where}.${key}`, allowed);
   }
 }
 
@@ -78,8 +84,20 @@ async function add(args) {
     }
   }
   if (!added.length) throw new Error('Nothing to add');
+  const moved = [];
+  for (const [index, arg] of args.entries()) {
+    if (arg !== '--set-download-url') continue;
+    const match = /^([a-z]+)\/([a-z0-9_]+)=(https:\/\/\S+)$/.exec(args[index + 1] || '');
+    if (!match) throw new Error('--set-download-url takes TOOL/PLATFORM=https://…');
+    const [, tool, name, url] = match;
+    const entry = result.tools[tool]?.platforms?.[name];
+    if (!published.tools[tool]?.platforms?.[name]?.downloadUrl) throw new Error(`${tool}/${name} has no published downloadUrl to replace`);
+    if (entry.downloadUrl === url) throw new Error(`${tool}/${name} already downloads from ${url}`);
+    entry.downloadUrl = url;
+    moved.push(`manifest.tools.${tool}.platforms.${name}.downloadUrl`);
+  }
   const output = `${JSON.stringify(result, null, 2)}\n`;
-  unchanged(published, JSON.parse(output));
+  unchanged(published, JSON.parse(output), 'manifest', new Set(moved));
   const outputParsed = JSON.parse(output);
   for (const [tool, entry] of Object.entries(outputParsed.tools)) {
     for (const name of Object.keys(entry.platforms)) {
@@ -100,12 +118,12 @@ async function add(args) {
     }
     for (const key of Object.keys(b)) if (!(key in a)) diff.added.push(`${where}.${key}`);
   })(published, outputParsed, 'manifest');
-  if (diff.removed.length || diff.changed.length) throw new Error(`Published values changed: ${JSON.stringify(diff)}`);
+  if (diff.removed.length || !isDeepStrictEqual([...diff.changed].sort(), [...moved].sort())) throw new Error(`Published values changed: ${JSON.stringify(diff)}`);
   await fs.mkdir(outDirectory, { recursive: true });
   await fs.writeFile(path.join(outDirectory, 'manifest.json'), output);
   await fs.writeFile(path.join(outDirectory, 'manifest-diff.json'), `${JSON.stringify(diff, null, 2)}\n`);
-  console.log(`Published manifest verified; every published value is unchanged. Added:\n  ${added.join('\n  ')}`);
-  console.log(`Structural diff: ${diff.added.length} added, ${diff.removed.length} removed, ${diff.changed.length} changed: ${diff.added.join(', ')}`);
+  console.log(`Published manifest verified; every published value is unchanged${moved.length ? ` except ${moved.join(", ")}` : ""}. Added:\n  ${added.join('\n  ')}`);
+  console.log(`Structural diff: ${diff.added.length} added, ${diff.removed.length} removed, ${diff.changed.length} changed. Added: ${diff.added.join(', ')}. Changed: ${diff.changed.join(', ') || 'none'}`);
 }
 
 // Lists the files a release still needs for the added entries; refuses a

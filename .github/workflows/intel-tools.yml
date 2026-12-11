@@ -539,12 +539,28 @@ jobs:
           mkdir -p published signed
           curl -fsSL -o published/manifest.json https://howtoconvert.co/right-click/tools/manifest.json
           curl -fsSL -o published/manifest.json.sig https://howtoconvert.co/right-click/tools/manifest.json.sig
-          node tools-bundle/scripts/add-platform-entries.mjs add published dist/manifest.json signed --platform mac_x86_64 --public-key "$APP_PUBLIC_KEY"
+          # Published entries whose vendor moved the same file: the new link must serve the recorded bytes.
+          FIXES=$(node -e "const p=require('./tools-bundle/intel/package.json'); for (const [k,v] of Object.entries(p.downloadUrlFixes||{})) console.log(k+' '+v)")
+          SET=()
+          while read -r entry url; do
+            [ -n "$entry" ] || continue
+            read -r sha size < <(node -e "const [t,p]=process.argv[1].split('/'); const e=require('./published/manifest.json').tools[t].platforms[p]; console.log(e.sha256, e.size)" "$entry")
+            curl -fsSL -o moved.bin "$url"
+            echo "$sha  moved.bin" | sha256sum -c
+            test "$(stat -c %s moved.bin)" = "$size"
+            echo "$entry: $url serves the published file ($sha, $size bytes)"
+            rm moved.bin
+            SET+=(--set-download-url "$entry=$url")
+          done <<< "$FIXES"
+          node tools-bundle/scripts/add-platform-entries.mjs add published dist/manifest.json signed --platform mac_x86_64 --public-key "$APP_PUBLIC_KEY" "${SET[@]}"
           node tools-bundle/scripts/sign-manifest.mjs signed
           node tools-bundle/scripts/add-platform-entries.mjs verify signed --public-key "$APP_PUBLIC_KEY"
           diff -u published/manifest.json signed/manifest.json > signed/manifest.diff || true
+          # Only the moved download links may replace published lines.
           echo "Lines removed from the published manifest: $(grep -c '^-[^-]' signed/manifest.diff || true)"
-          test "$(grep -c '^-[^-]' signed/manifest.diff || true)" = 0
+          grep '^-[^-]' signed/manifest.diff || true
+          test "$(grep '^-[^-]' signed/manifest.diff | grep -v -c '"downloadUrl": ' || true)" = 0
+          test "$(grep -c '^-[^-]' signed/manifest.diff || true)" = "$(( ${#SET[@]} / 2 ))"
           cat signed/manifest-diff.json
           cp published/manifest.json signed/published-manifest.json
           cp published/manifest.json.sig signed/published-manifest.json.sig
