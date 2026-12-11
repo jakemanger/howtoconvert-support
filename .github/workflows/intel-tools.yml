@@ -325,7 +325,11 @@ jobs:
           key: pandoc-x86_64-${{ hashFiles('tools-bundle/pandoc/sources.lock.json', 'tools-bundle/pandoc/stack.yaml', 'tools-bundle/pandoc/stack.yaml.lock') }}-${{ github.run_id }}
           restore-keys: pandoc-x86_64-${{ hashFiles('tools-bundle/pandoc/sources.lock.json', 'tools-bundle/pandoc/stack.yaml', 'tools-bundle/pandoc/stack.yaml.lock') }}-
       - name: Build Pandoc for Intel Macs
-        run: python3 tools-bundle/pandoc/build.py --work .pandoc-work --jobs 4
+        # Stack can stop with "No cryptographic hash found" while its package index
+        # is still arriving; a second attempt resumes from the packages already built.
+        run: |
+          python3 tools-bundle/pandoc/build.py --work .pandoc-work --jobs 4 \
+            || python3 tools-bundle/pandoc/build.py --work .pandoc-work --jobs 2
       - name: Keep the compiler and finished packages for a retry
         if: always()
         uses: actions/cache/save@v4
