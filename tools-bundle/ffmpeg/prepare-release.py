@@ -109,6 +109,13 @@ def main():
             destination.mkdir(parents=True)
             for name in names:
                 shutil.copyfile(HERE.parent / folder / name, destination / name)
+        # Intel builds also record how the build tool was prepared and checked.
+        if any(result['filename'].endswith('-x86_64.tar.xz') for result in results):
+            (root / 'tools-bundle/scripts').mkdir(parents=True)
+            shutil.copyfile(HERE.parent / 'scripts/check-macho.py', root / 'tools-bundle/scripts/check-macho.py')
+            (root / '.github/workflows').mkdir(parents=True)
+            shutil.copyfile(HERE.parent.parent / '.github/workflows/intel-tools.yml',
+                            root / '.github/workflows/intel-tools.yml')
         target = args.out / 'ffmpeg-build-sources.tar.gz'
         archive_tree(root, target, 'ffmpeg-build', 'gz')
         results.append({'filename': target.name, 'sha256': digest(target), 'size': target.stat().st_size})
