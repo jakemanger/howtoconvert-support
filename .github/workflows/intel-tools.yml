@@ -80,15 +80,23 @@ jobs:
           key: ffmpeg-x86_64-${{ hashFiles('tools-bundle/ffmpeg/*.yml', 'tools-bundle/ffmpeg/build.lock.json', 'tools-bundle/imagemagick/*.yml', 'tools-bundle/imagemagick/*.patch') }}-${{ github.run_id }}
           restore-keys: ffmpeg-x86_64-${{ hashFiles('tools-bundle/ffmpeg/*.yml', 'tools-bundle/ffmpeg/build.lock.json', 'tools-bundle/imagemagick/*.yml', 'tools-bundle/imagemagick/*.patch') }}-
       - name: Set up xcpkg's core with the pinned install script
-        # xcpkg setup downloads core/xcpkg-install from xcpkg's master branch;
-        # use the copy from the pinned source commit instead.
+        # xcpkg install creates its core on first use, after build.mjs would
+        # patch core/xcpkg-install. These are the same steps as
+        # setup_core_tools() in the pinned src/impl/install.c, from the same
+        # pinned sources it embeds; xcpkg skips its own setup once core/ok exists.
         env:
           XCPKG_HOME: ${{ github.workspace }}/.ffmpeg-work/xcpkg
-          UPPM_HOME: ${{ github.workspace }}/.ffmpeg-work/uppm
         run: |
-          "$XCPKG" setup
-          install -m 755 "$RUNNER_TEMP/xcpkg-src/core/xcpkg-install" "$XCPKG_HOME/core/xcpkg-install"
-          ls -la "$XCPKG_HOME/core"
+          SRC="$RUNNER_TEMP/xcpkg-src/core"
+          CORE="$XCPKG_HOME/core"
+          mkdir -p "$CORE"
+          curl -fsSL -o "$CORE/cacert.pem" https://curl.se/ca/cacert.pem
+          install -m 755 "$SRC/xcpkg-install" "$CORE/xcpkg-install"
+          for name in wrapper-native-cc wrapper-native-c++ wrapper-native-objc wrapper-target-cc wrapper-target-c++ wrapper-target-objc; do
+            /usr/bin/cc -std=c99 -Os -Wl,-S -flto -o "$CORE/$name" "$SRC/$name.c"
+          done
+          printf '%s' "$("$XCPKG" --version)" > "$CORE/ok"
+          ls -la "$CORE"
       - name: Build FFmpeg for Intel Macs
         run: node tools-bundle/ffmpeg/build.mjs --arch x86_64 --xcpkg "$XCPKG" --work .ffmpeg-work --out dist/ffmpeg
       - name: Keep finished packages for a retry
