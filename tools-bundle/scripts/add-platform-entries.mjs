@@ -14,6 +14,7 @@ import { isDeepStrictEqual } from 'node:util';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
+import { PLATFORMS } from './lib.mjs';
 
 const ED25519_SPKI_PREFIX = Buffer.from('302a300506032b6570032100', 'hex');
 
@@ -69,7 +70,10 @@ async function add(args) {
     for (const [name, item] of Object.entries(entry.platforms)) {
       if (name !== platform) throw new Error(`${tool}/${name}: only ${platform} entries may be added`);
       if (target.platforms[name]) throw new Error(`${tool}/${name} is already published`);
-      target.platforms[name] = item;
+      // Insert in PLATFORMS order so the text diff is pure insertion too.
+      const merged = { ...target.platforms, [name]: item };
+      target.platforms = Object.fromEntries(Object.keys(merged)
+        .sort((a, b) => PLATFORMS.indexOf(a) - PLATFORMS.indexOf(b)).map(key => [key, merged[key]]));
       added.push(`${tool}/${name}: ${item.asset} ${item.sha256} ${item.size} bytes, minimumOS ${item.minimumOS ?? 'none'}`);
     }
   }
@@ -82,14 +86,66 @@ async function add(args) {
       if (!published.tools[tool]?.platforms?.[name] && name !== platform) throw new Error(`${tool}/${name} is an unexpected addition`);
     }
   }
+  // A structural diff: every path that differs between the two manifests.
+  const diff = { added: [], removed: [], changed: [] };
+  (function compare(a, b, where) {
+    const objects = [a, b].every(value => value !== null && typeof value === 'object' && !Array.isArray(value));
+    if (!objects) {
+      if (!isDeepStrictEqual(a, b)) diff.changed.push(where);
+      return;
+    }
+    for (const key of Object.keys(a)) {
+      if (!(key in b)) diff.removed.push(`${where}.${key}`);
+      else compare(a[key], b[key], `${where}.${key}`);
+    }
+    for (const key of Object.keys(b)) if (!(key in a)) diff.added.push(`${where}.${key}`);
+  })(published, outputParsed, 'manifest');
+  if (diff.removed.length || diff.changed.length) throw new Error(`Published values changed: ${JSON.stringify(diff)}`);
   await fs.mkdir(outDirectory, { recursive: true });
   await fs.writeFile(path.join(outDirectory, 'manifest.json'), output);
+  await fs.writeFile(path.join(outDirectory, 'manifest-diff.json'), `${JSON.stringify(diff, null, 2)}\n`);
   console.log(`Published manifest verified; every published value is unchanged. Added:\n  ${added.join('\n  ')}`);
+  console.log(`Structural diff: ${diff.added.length} added, ${diff.removed.length} removed, ${diff.changed.length} changed: ${diff.added.join(', ')}`);
+}
+
+// Lists the files a release still needs for the added entries; refuses a
+// published file of the same name with different bytes.
+async function releaseFiles(args) {
+  const [distDirectory, publishedDirectory, signedDirectory, assetsFile] = args;
+  const published = JSON.parse(await fs.readFile(path.join(publishedDirectory, 'manifest.json'), 'utf8'));
+  const signed = JSON.parse(await fs.readFile(path.join(signedDirectory, 'manifest.json'), 'utf8'));
+  const onRelease = new Map((await fs.readFile(assetsFile, 'utf8')).split('\n').filter(Boolean)
+    .map(line => line.split('\t')).map(([name, size, digest]) => [name, { size: Number(size), digest }]));
+  const needed = new Map();
+  for (const [tool, entry] of Object.entries(signed.tools)) {
+    for (const [platform, item] of Object.entries(entry.platforms)) {
+      if (published.tools[tool]?.platforms?.[platform]) continue;
+      if (!item.downloadUrl) needed.set(item.asset, { sha256: item.sha256, size: item.size });
+      const parts = Array.isArray(item.correspondingSource) ? item.correspondingSource : item.correspondingSource ? [item.correspondingSource] : [];
+      for (const part of parts) needed.set(part.asset, { sha256: part.sha256, size: part.size });
+    }
+  }
+  const upload = [];
+  for (const [name, expected] of needed) {
+    const existing = onRelease.get(name);
+    if (existing) {
+      const digest = existing.digest?.replace(/^sha256:/, '');
+      if (existing.size !== expected.size || (digest && digest !== expected.sha256)) throw new Error(`${name} is on the release with other contents`);
+      continue;
+    }
+    const file = path.join(distDirectory, name);
+    const stat = await fs.stat(file);
+    if (stat.size !== expected.size) throw new Error(`${file} has the wrong size`);
+    upload.push(file);
+  }
+  console.error(`${needed.size} files referenced by the added entries; ${needed.size - upload.length} already on the release, ${upload.length} to upload`);
+  console.log(upload.join('\n'));
 }
 
 async function main() {
   const [command, ...args] = process.argv.slice(2);
   if (command === 'add') await add(args);
+  else if (command === 'release-files') await releaseFiles(args);
   else if (command === 'verify') {
     const bytes = await verifiedManifest(args[0], option(args, '--public-key'));
     console.log(`${args[0]}/manifest.json: signature verifies (${bytes.length} bytes)`);

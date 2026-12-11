@@ -54,6 +54,11 @@
       "url": "https://github.com/jakemanger/howtoconvert-support/releases/download/tools-2026.11.0/tex-2026.10-windows_x86_64.tar.gz",
       "filename": "tex-2026.10-windows_x86_64.tar.gz",
       "sha256": "6b5d39fc8a8d7c1941a3591b2c9c8d140e59f82b70de7aa3e6d211c04a92a238"
+    },
+    "libreoffice-mac_x86_64-25.2.7.2": {
+      "url": "https://downloadarchive.documentfoundation.org/libreoffice/old/25.2.7.2/mac/x86_64/LibreOffice_25.2.7.2_MacOS_x86-64.dmg",
+      "filename": "LibreOffice_25.2.7.2_MacOS_x86-64.dmg",
+      "sha256": "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
     }
   },
   "tools": {
@@ -894,6 +899,171 @@
             "libreoffice-y-crdt-rust-source",
             "libreoffice-y-crdt-rust-notices"
           ]
+        },
+        "mac_x86_64": {
+          "version": "25.2.7.2",
+          "package": {
+            "type": "as-is",
+            "format": "dmg",
+            "upstream": "libreoffice-mac_x86_64-25.2.7.2",
+            "app": "LibreOffice.app"
+          },
+          "bin": "LibreOffice.app/Contents/MacOS/soffice",
+          "installTo": "applications",
+          "origin": "Official, signed and notarized The Document Foundation disk image (unchanged)",
+          "sources": [
+            "libreoffice-25.2.7.2",
+            "libreoffice-dictionaries-25.2.7.2",
+            "libreoffice-help-25.2.7.2",
+            "libreoffice-translations-25.2.7.2"
+          ],
+          "sourceBundle": [
+            "libreoffice-25.2.7.2",
+            "libreoffice-dictionaries-25.2.7.2",
+            "libreoffice-help-25.2.7.2",
+            "libreoffice-translations-25.2.7.2",
+            "libreoffice-external-abw-e763a9dc21c3",
+            "libreoffice-external-argon2-daf972a89577",
+            "libreoffice-external-boost-efd6d4ce7e85",
+            "libreoffice-external-box2d-d6b4650ff897",
+            "libreoffice-external-breakpad-c44a2e898895",
+            "libreoffice-external-bsh-2248387ceaa3",
+            "libreoffice-external-bzip2-ab5a03176ee1",
+            "libreoffice-external-cairo-4eebc4c2bad0",
+            "libreoffice-external-cdr-ced677c8300b",
+            "libreoffice-external-clucene-ddfdc433dd8a",
+            "libreoffice-external-dragonbox-09d63b05e9c5",
+            "libreoffice-external-dtoa-0082d0684f7d",
+            "libreoffice-external-libcmis-1b5c2d7258ff",
+            "libreoffice-external-coinmp-3459fb0ccbdd",
+            "libreoffice-external-cppunit-89c5c6665337",
+            "libreoffice-external-curl-f4619a1e2474",
+            "libreoffice-external-ebook-7e8d8ff34f27",
+            "libreoffice-external-epoxy-a7ced37f4102",
+            "libreoffice-external-epm-b3fc4c5445de",
+            "libreoffice-external-epubgen-03e084b994cb",
+            "libreoffice-external-etonyek-b9fa82fbeb8c",
+            "libreoffice-external-expat-21b778b34ec8",
+            "libreoffice-external-firebird-acb85cedafa1",
+            "libreoffice-external-fontconfig-165b8fd2a119",
+            "libreoffice-external-font-caladea-c48d1c2fd613",
+            "libreoffice-external-font-carlito-4bd12b6cbc32",
+            "libreoffice-external-font-dejavu-7576310b219e",
+            "libreoffice-external-font-gentium-2f1a2c5491d7",
+            "libreoffice-external-font-liberation-narrow-8879d89b5ff7",
+            "libreoffice-external-font-liberation-7191c669bf38",
+            "libreoffice-external-font-linlibertineg-54adcb2bc8ca",
+            "libreoffice-external-font-noto-kufi-arabic-1b6880e4b8df",
+            "libreoffice-external-font-noto-sans-0c34df072a3f",
+            "libreoffice-external-font-noto-serif-0e9a43c8a4b9",
+            "libreoffice-external-font-noto-serif-hebrew-99523f4f2105",
+            "libreoffice-external-font-noto-sans-arabic-a5a34ac1ea01",
+            "libreoffice-external-font-noto-naskh-arabic-7a509e10c9c8",
+            "libreoffice-external-font-noto-sans-hebrew-df0a71814b4e",
+            "libreoffice-external-font-noto-sans-armenian-eab89b99e134",
+            "libreoffice-external-font-noto-serif-armenian-b21c198a4c76",
+            "libreoffice-external-font-noto-sans-georgian-10e850110081",
+            "libreoffice-external-font-noto-serif-georgian-cfb41a264b97",
+            "libreoffice-external-font-noto-sans-lao-5a87c31b1a40",
+            "libreoffice-external-font-noto-serif-lao-e96a303d3347",
+            "libreoffice-external-font-noto-sans-lisu-b12a1ff76268",
+            "libreoffice-external-font-culmus-6daed1044810",
+            "libreoffice-external-font-libre-hebrew-f596257c1db7",
+            "libreoffice-external-font-alef-b98b67602a2c",
+            "libreoffice-external-font-amiri-cae999a9fc56",
+            "libreoffice-external-font-reem-6bf586b0473e",
+            "libreoffice-external-font-scheherazade-251c8817ceb8",
+            "libreoffice-external-font-agdasima-b4c17499f8bc",
+            "libreoffice-external-font-bacasime-antique-81127cebc97d",
+            "libreoffice-external-font-belanosima-9c30e9e7cdb0",
+            "libreoffice-external-font-caprasimo-f066d27cfc99",
+            "libreoffice-external-font-lugrasimo-db24dff31e8d",
+            "libreoffice-external-font-lumanosimo-d4545ad6afde",
+            "libreoffice-external-font-lunasima-4302809cf4b9",
+            "libreoffice-external-freehand-0e422d1564a6",
+            "libreoffice-external-freetype-32427e8c471a",
+            "libreoffice-external-frozen-ed8339c017d7",
+            "libreoffice-external-glm-09c571629678",
+            "libreoffice-external-gpgme-bfc17f5bd1b1",
+            "libreoffice-external-graphite-b8e892d8627c",
+            "libreoffice-external-harfbuzz-77e4f7f98f3d",
+            "libreoffice-external-hsqldb-d30b13f4ba2e",
+            "libreoffice-external-hunspell-11ddfa39afe2",
+            "libreoffice-external-hyphen-304636d4eccd",
+            "libreoffice-external-iaccessible2-0e279003f519",
+            "libreoffice-external-icu-cb968df3e4d2",
+            "libreoffice-external-icu-data-a5104212dc31",
+            "libreoffice-external-java-websocket-f3ce29efde33",
+            "libreoffice-external-jfreereport-flow-engine-233f66e8d25c",
+            "libreoffice-external-jfreereport-flute-1b5b24f7bc54",
+            "libreoffice-external-jfreereport-libbase-75c80359c9ce",
+            "libreoffice-external-jfreereport-libfonts-e0531091787c",
+            "libreoffice-external-jfreereport-libformula-5826d1551bf5",
+            "libreoffice-external-jfreereport-liblayout-e1fb87f3f7b9",
+            "libreoffice-external-jfreereport-libloader-3d853b19b1d9",
+            "libreoffice-external-jfreereport-librepository-abe2c57ac12b",
+            "libreoffice-external-jfreereport-libserializer-05640a1f6805",
+            "libreoffice-external-jfreereport-libxml-7d2797fe9f79",
+            "libreoffice-external-jfreereport-sac-085f2112c51f",
+            "libreoffice-external-libjpeg-turbo-2fdc3feb6e9d",
+            "libreoffice-external-langtagreg-9b008d21f97b",
+            "libreoffice-external-lcms2-d11af569e42a",
+            "libreoffice-external-libassuan-d2931cdad266",
+            "libreoffice-external-libatomic-ops-2356e002e80e",
+            "libreoffice-external-libeot-cf5091fa8e7d",
+            "libreoffice-external-libexttextcat-df0a59d413a5",
+            "libreoffice-external-libffi-f3a3082a23b3",
+            "libreoffice-external-libgpgerror-95b178148863",
+            "libreoffice-external-liblangtag-5ed6bcd4ae3f",
+            "libreoffice-external-libnumbertext-5dcb4db3b234",
+            "libreoffice-external-libtommath-296272d93435",
+            "libreoffice-external-libwebp-e4ab7009bf06",
+            "libreoffice-external-xmlsec-952b626ad3f3",
+            "libreoffice-external-libxml-7ce458a0affe",
+            "libreoffice-external-libxslt-5a3d6b383ca5",
+            "libreoffice-external-lpsolve-171816288f14",
+            "libreoffice-external-lxml-d12832e1dbea",
+            "libreoffice-external-mariadb-connector-c-a5abb7331508",
+            "libreoffice-external-mdds-1483d90cefb8",
+            "libreoffice-external-mdnsresponder-e777b4d7dbf5",
+            "libreoffice-external-mspub-ef36c1a1aabb",
+            "libreoffice-external-mwaw-a1a39ffcea3f",
+            "libreoffice-external-mythes-19279f70707b",
+            "libreoffice-external-nss-ddfdec73fb4b",
+            "libreoffice-external-odfgen-55200027fd46",
+            "libreoffice-external-onlineupdate-37206cf981e8",
+            "libreoffice-external-openldap-c065f04aad42",
+            "libreoffice-external-openssl-d80c34f5cf90",
+            "libreoffice-external-orcus-69ed26a00d4a",
+            "libreoffice-external-pagemaker-66adacd705a7",
+            "libreoffice-external-pdfium-59d5df3b3831",
+            "libreoffice-external-pixman-ea1480efada2",
+            "libreoffice-external-libpng-4df396518620",
+            "libreoffice-external-libtiff-b92017489bdc",
+            "libreoffice-external-poppler-425ed4d4515a",
+            "libreoffice-external-poppler-data-c835b640a40c",
+            "libreoffice-external-postgresql-727e9e334bc1",
+            "libreoffice-external-python-c8f4a5965722",
+            "libreoffice-external-qxp-e137b6b11012",
+            "libreoffice-external-raptor-089db78d7ac9",
+            "libreoffice-external-rasqal-6924c9ac6570",
+            "libreoffice-external-redland-de1847f7b590",
+            "libreoffice-external-revenge-5892ca6796f7",
+            "libreoffice-external-rhino-42fce6baf1bf",
+            "libreoffice-external-skia-53f553038211",
+            "libreoffice-external-staroffice-f94fb0ad8216",
+            "libreoffice-external-twain-dsm-82c818be771f",
+            "libreoffice-external-visio-b4098ffbf4dc",
+            "libreoffice-external-wpd-2465b0b662fd",
+            "libreoffice-external-wpg-b55fda9440d1",
+            "libreoffice-external-wps-365b968e270e",
+            "libreoffice-external-xsltml-75823776fb51",
+            "libreoffice-external-zlib-38ef96b8dfe5",
+            "libreoffice-external-zmf-27051a30cb05",
+            "libreoffice-external-zxcvbn-c-11e39f6776f9",
+            "libreoffice-external-zxing-02078ae15f19"
+          ],
+          "minimumOS": "10.15"
         }
       }
     },
@@ -3815,7 +3985,8 @@
       "attach": true,
       "notes": "Upstream checksums: https://downloadarchive.documentfoundation.org/libreoffice/old/25.2.7.2/src/libreoffice-25.2.7.2.tar.xz.mirrorlist",
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "includesBuildInstructions": true,
       "upstreamUrl": "https://downloadarchive.documentfoundation.org/libreoffice/old/25.2.7.2/src/libreoffice-25.2.7.2.tar.xz",
@@ -3839,7 +4010,8 @@
       "attach": true,
       "notes": "Upstream checksums: https://downloadarchive.documentfoundation.org/libreoffice/old/25.2.7.2/src/libreoffice-dictionaries-25.2.7.2.tar.xz.mirrorlist",
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://downloadarchive.documentfoundation.org/libreoffice/old/25.2.7.2/src/libreoffice-dictionaries-25.2.7.2.tar.xz",
       "filename": "libreoffice-dictionaries-25.2.7.2.tar.xz"
@@ -3861,7 +4033,8 @@
       "sha256": "e763a9dc21c3d2667402d66e202e3f8ef4db51b34b79ef41f56cacb86dcd6eed",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libabw-0.1.3.tar.xz"
     },
@@ -3903,7 +4076,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/phc-winner-argon2-20190702.tar.gz"
     },
@@ -3924,7 +4098,8 @@
       "sha256": "efd6d4ce7e8571ba86f77a30bee2d3dd8dccd306721351464fc6998dd00b0c8c",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/boost_1_86_0.tar.xz"
     },
@@ -3936,7 +4111,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/box2d-2.4.1.tar.gz"
     },
@@ -3948,7 +4124,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/breakpad-b324760c7f53667af128a6b77b790323da04fcb9.tar.xz"
     },
@@ -3960,7 +4137,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/bsh-2.1.1-src.zip"
     },
@@ -3972,7 +4150,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/bzip2-1.0.8.tar.gz"
     },
@@ -3993,7 +4172,8 @@
       "sha256": "4eebc4c2bad0402bc3f501db184417094657d111fb6c06f076a82ea191fe1faf",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/cairo-1.17.6.tar.xz"
     },
@@ -4004,7 +4184,8 @@
       "sha256": "ced677c8300b29c91d3004bb1dddf0b99761bf5544991c26c2ee8f427e87193c",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libcdr-0.1.8.tar.xz"
     },
@@ -4026,7 +4207,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/48d647fbd8ef8889e5a7f422c1bfda94-clucene-core-2.3.3.4.tar.gz"
     },
@@ -4038,7 +4220,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/CoinMP-1.8.4.tgz"
     },
@@ -4050,7 +4233,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/cppunit-1.15.1.tar.gz"
     },
@@ -4061,7 +4245,8 @@
       "sha256": "f4619a1e2474c4bbfedc88a7c2191209c8334b48fa1f4e53fd584cc12e9120dd",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/curl-8.14.1.tar.xz"
     },
@@ -4083,7 +4268,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/dragonbox-1.1.3.tar.gz"
     },
@@ -4094,7 +4280,8 @@
       "sha256": "0082d0684f7db6f62361b76c4b7faba19e0c7ce5cb8e36c4b65fea8281e711b4",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/dtoa-20180411.tgz"
     },
@@ -4115,7 +4302,8 @@
       "sha256": "7e8d8ff34f27831aca3bc6f9cc532c2f90d2057c778963b884ff3d1e34dfe1f9",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libe-book-0.1.3.tar.xz"
     },
@@ -4127,7 +4315,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/3ade8cfe7e59ca8e65052644fed9fca4-epm-3.7.tar.gz"
     },
@@ -4139,7 +4328,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libepoxy-1.5.10.tar.gz"
     },
@@ -4151,7 +4341,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libepubgen-0.1.1.tar.xz"
     },
@@ -4172,7 +4363,8 @@
       "sha256": "b9fa82fbeb8cb7a701101060e4f3e1e4ef7c38f574b2859d3ecbe43604c21f83",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libetonyek-0.1.12.tar.xz"
     },
@@ -4183,7 +4375,8 @@
       "sha256": "21b778b34ec837c2ac285aef340f9fb5fa063a811b21ea4d2412a9702c88995c",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/expat-2.7.2.tar.xz"
     },
@@ -4215,7 +4408,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/Firebird-3.0.7.33374-0.tar.bz2"
     },
@@ -4227,7 +4421,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/Agdasima-2.002.zip"
     },
@@ -4239,7 +4434,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/alef-1.001.tar.gz"
     },
@@ -4251,7 +4447,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/Amiri-1.001.zip"
     },
@@ -4263,7 +4460,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/Bacasime_Antique-2.000.zip"
     },
@@ -4275,7 +4473,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/Belanosima-2.000.zip"
     },
@@ -4287,7 +4486,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/368f114c078f94214a308a74c7e991bc-crosextrafonts-20130214.tar.gz"
     },
@@ -4299,7 +4499,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/Caprasimo-1.001.zip"
     },
@@ -4311,7 +4512,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/c74b7223abe75949b4af367942d96c7a-crosextrafonts-carlito-20130920.tar.gz"
     },
@@ -4323,7 +4525,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/culmus-0.140.tar.gz"
     },
@@ -4335,7 +4538,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/33e1e61fab06a547851ed308b4ffef42-dejavu-fonts-ttf-2.37.zip"
     },
@@ -4347,7 +4551,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/1725634df4bb3dcb1b2c91a6175f8789-GentiumBasic_1102.zip"
     },
@@ -4359,7 +4564,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/liberation-fonts-ttf-2.1.5.tar.gz"
     },
@@ -4371,7 +4577,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/liberation-narrow-fonts-ttf-1.07.6.tar.gz"
     },
@@ -4383,7 +4590,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libre-hebrew-1.0.tar.gz"
     },
@@ -4395,7 +4603,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/e7a384790b13c29113e22e596ade9687-LinLibertineG-20120116.zip"
     },
@@ -4407,7 +4616,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/Lugrasimo-1.001.zip"
     },
@@ -4419,7 +4629,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/Lumanosimo-1.010.zip"
     },
@@ -4431,7 +4642,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/Lunasima-2.009.zip"
     },
@@ -4442,7 +4654,8 @@
       "sha256": "1b6880e4b8df09c3b9e246d6084bfd94bf32a0ffff60cf2dcffd3622d0e2d79f",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/NotoKufiArabic-v2.109.zip"
     },
@@ -4473,7 +4686,8 @@
       "sha256": "7a509e10c9c8d21f384a26807ef2f5fbbecec46fdb8626c5441bed6d894edb81",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/NotoNaskhArabic-v2.019.zip"
     },
@@ -4485,7 +4699,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/NotoSans-v2.015.zip"
     },
@@ -4497,7 +4712,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/NotoSansArabic-v2.010.zip"
     },
@@ -4509,7 +4725,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/NotoSansArmenian-v2.008.zip"
     },
@@ -4521,7 +4738,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/NotoSansGeorgian-v2.005.zip"
     },
@@ -4533,7 +4751,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/NotoSansHebrew-v3.001.zip"
     },
@@ -4545,7 +4764,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/NotoSansLao-v2.003.zip"
     },
@@ -4557,7 +4777,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/NotoSansLisu-v2.102.zip"
     },
@@ -4569,7 +4790,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/NotoSerif-v2.015.zip"
     },
@@ -4581,7 +4803,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/NotoSerifArmenian-v2.008.zip"
     },
@@ -4593,7 +4816,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/NotoSerifGeorgian-v2.003.zip"
     },
@@ -4605,7 +4829,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/NotoSerifHebrew-v2.004.zip"
     },
@@ -4617,7 +4842,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/NotoSerifLao-v2.003.zip"
     },
@@ -4628,7 +4854,8 @@
       "sha256": "6bf586b0473edaaca19dbd594c25e2bf6111952b8643a262976b7fa75ef345dc",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/ReemKufi-1.8.zip"
     },
@@ -4650,7 +4877,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/Scheherazade-2.100.zip"
     },
@@ -4661,7 +4889,8 @@
       "sha256": "165b8fd2a119864c87464b233986c4a1bc09efb09c65de1ca40cc1e85ffb77e2",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/fontconfig-2.16.2.tar.xz"
     },
@@ -4682,7 +4911,8 @@
       "sha256": "0e422d1564a6dbf22a9af598535425271e583514c0f7ba7d9091676420de34ac",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libfreehand-0.1.2.tar.xz"
     },
@@ -4703,7 +4933,8 @@
       "sha256": "32427e8c471ac095853212a37aef816c60b42052d4d9e48230bab3bdf2936ccc",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/freetype-2.14.1.tar.xz"
     },
@@ -4725,7 +4956,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/frozen-1.2.0.tar.gz"
     },
@@ -4736,7 +4968,8 @@
       "sha256": "09c5716296787e1f7fcb87b1cbdbf26814ec1288ed6259ccd30d5d9795809fa5",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/glm-1.0.1.zip"
     },
@@ -4758,7 +4991,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/gpgme-1.24.3.tar.bz2"
     },
@@ -4779,7 +5013,8 @@
       "sha256": "b8e892d8627c41888ff121e921455b9e2d26836978f2359173d19825da62b8fc",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/graphite2-minimal-1.3.14.tgz"
     },
@@ -4800,7 +5035,8 @@
       "sha256": "77e4f7f98f3d86bf8788b53e6832fb96279956e1c3961988ea3d4b7ca41ddc27",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/harfbuzz-8.5.0.tar.xz"
     },
@@ -4812,7 +5048,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/17410483b5b5f267aa18b7e00b65e6e0-hsqldb_1_8_0.zip"
     },
@@ -4823,7 +5060,8 @@
       "sha256": "11ddfa39afe28c28539fe65fc4f1592d410c1e9b6dd7d8a91ca25d85e9ec65b8",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/hunspell-1.7.2.tar.gz"
     },
@@ -4844,7 +5082,8 @@
       "sha256": "304636d4eccd81a14b6914d07b84c79ebb815288c76fe027b9ebff6ff24d5705",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/5ade6ae2a99bc1e9e57031ca88d36dad-hyphen-2.8.8.tar.gz"
     },
@@ -4866,7 +5105,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/IAccessible2-1.3%2Bgit20231013.3d8c7f0.tar.gz"
     },
@@ -4887,7 +5127,8 @@
       "sha256": "cb968df3e4d2e87e8b11c49a5d01c787bd13b9545280fc6642f826527618caef",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/icu4c-75_1-src.tgz"
     },
@@ -4908,7 +5149,8 @@
       "sha256": "a5104212dc317a64f9b035723ea706f2f4fd5a0f37b7923fae7aeb9d1d0061b1",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/icu4c-75_1-data.zip"
     },
@@ -4920,7 +5162,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/Java-WebSocket-1.6.0.tar.gz"
     },
@@ -4932,7 +5175,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/ba2930200c9f019c2d93a8c88c651a0f-flow-engine-0.9.4.zip"
     },
@@ -4944,7 +5188,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/d8bd5eed178db6e2b18eeed243f85aa8-flute-1.1.6.zip"
     },
@@ -4956,7 +5201,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/eeb2c7ddf0d302fba4bfc6e97eac9624-libbase-1.1.6.zip"
     },
@@ -4968,7 +5214,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/3bdf40c0d199af31923e900d082ca2dd-libfonts-1.1.6.zip"
     },
@@ -4980,7 +5227,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/3404ab6b1792ae5f16bbd603bd1e1d03-libformula-1.1.7.zip"
     },
@@ -4992,7 +5240,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/db60e4fde8dd6d6807523deb71ee34dc-liblayout-0.2.10.zip"
     },
@@ -5004,7 +5253,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/97b2d4dba862397f446b217e2b623e71-libloader-1.1.6.zip"
     },
@@ -5016,7 +5266,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/8ce2fcd72becf06c41f7201d15373ed9-librepository-1.1.6.zip"
     },
@@ -5028,7 +5279,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/f94d9870737518e3b597f9265f4e9803-libserializer-1.1.6.zip"
     },
@@ -5040,7 +5292,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/ace6ab49184e329db254e454a010f56d-libxml-1.1.7.zip"
     },
@@ -5052,7 +5305,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/39bb3fcea1514f1369fcfc87542390fd-sacjava-1.3.zip"
     },
@@ -5073,7 +5327,8 @@
       "sha256": "9b008d21f97bbf37c5aefd07805ff5500524bccbe8c39d623e184b1ed425ff39",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/language-subtag-registry-2025-08-25.tar.bz2"
     },
@@ -5094,7 +5349,8 @@
       "sha256": "d11af569e42a1baa1650d20ad61d12e41af4fead4aa7964a01f93b08b53ab074",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/lcms2-2.17.tar.gz"
     },
@@ -5106,7 +5362,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libassuan-3.0.2.tar.bz2"
     },
@@ -5127,7 +5384,8 @@
       "sha256": "2356e002e80ef695875e971d6a4fd8c61ca5c6fa4fd1bf31cce54a269c8bfcd5",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libatomic_ops-7.8.4.tar.gz"
     },
@@ -5138,7 +5396,8 @@
       "sha256": "1b5c2d7258ff93eb5f9958ff0e4dfd7332dc75a071bb717dde2217a26602a644",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libcmis-0.6.2.tar.xz"
     },
@@ -5160,7 +5419,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libeot-0.01.tar.bz2"
     },
@@ -5181,7 +5441,8 @@
       "sha256": "df0a59d413a5b202573d8d4f5159e33a8538da4f8e8e60979facc64d6290cebd",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libexttextcat-3.4.7.tar.xz"
     },
@@ -5193,7 +5454,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libffi-3.5.2.tar.gz"
     },
@@ -5214,7 +5476,8 @@
       "sha256": "95b178148863f07d45df0cea67e880a79b9ef71f5d230baddc0071128516ef78",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libgpg-error-1.55.tar.bz2"
     },
@@ -5225,7 +5488,8 @@
       "sha256": "2fdc3feb6e9deb17adec9bafa3321419aa19f8f4e5dea7bf8486844ca22207bf",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libjpeg-turbo-2.1.5.1.tar.gz"
     },
@@ -5246,7 +5510,8 @@
       "sha256": "5ed6bcd4ae3f3c05c912e62f216cd1a44123846147f729a49fb5668da51e030e",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/liblangtag-0.6.7.tar.bz2"
     },
@@ -5268,7 +5533,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libnumbertext-1.0.11.tar.xz"
     },
@@ -5289,7 +5555,8 @@
       "sha256": "4df396518620a7aa3651443e87d1b2862e4e88cad135a8b93423e01706232307",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libpng-1.6.50.tar.xz"
     },
@@ -5310,7 +5577,8 @@
       "sha256": "b92017489bdc1db3a4c97191aa4b75366673cb746de0dce5d7a749d5954681ba",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/tiff-4.7.1.tar.xz"
     },
@@ -5322,7 +5590,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/ltm-1.3.0.tar.xz"
     },
@@ -5334,7 +5603,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libwebp-1.6.0.tar.gz"
     },
@@ -5346,7 +5616,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libxml2-2.14.6.tar.xz"
     },
@@ -5357,7 +5628,8 @@
       "sha256": "5a3d6b383ca5afc235b171118e90f5ff6aa27e9fea3303065231a6d403f0183a",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libxslt-1.1.43.tar.xz"
     },
@@ -5379,7 +5651,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/26b3e95ddf3d9c077c480ea45874b3b8-lp_solve_5.5.tar.gz"
     },
@@ -5400,7 +5673,8 @@
       "sha256": "d12832e1dbea4be280b22fd0ea7c9b87f0d8fc51ba06e92dc62d52f804f78ebd",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/lxml-5.4.0.tar.gz"
     },
@@ -5431,7 +5705,8 @@
       "sha256": "a5abb7331508988f7287b481c1839bd929261ce38352cd0fde6c002c300e0c01",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/mariadb-connector-c-3.3.17-src.tar.gz"
     },
@@ -5452,7 +5727,8 @@
       "sha256": "1483d90cefb8aa4563c4d0a85cb7b243aa95217d235d422e9ca6722fd5b97e56",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/mdds-2.1.1.tar.xz"
     },
@@ -5474,7 +5750,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/mDNSResponder-878.200.35.tar.gz"
     },
@@ -5505,7 +5782,8 @@
       "sha256": "ef36c1a1aabb2ba3b0bedaaafe717bf4480be2ba8de6f3894be5fd3702b013ba",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libmspub-0.1.4.tar.xz"
     },
@@ -5516,7 +5794,8 @@
       "sha256": "a1a39ffcea3ff2a7a7aae0c23877ddf4918b554bf82b0de5d7ce8e7f61ea8e32",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libmwaw-0.3.22.tar.xz"
     },
@@ -5537,7 +5816,8 @@
       "sha256": "19279f70707bbe5ffa619f2dc319f888cec0c4a8d339dc0a21330517bd6f521d",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/mythes-1.2.5.tar.xz"
     },
@@ -5568,7 +5848,8 @@
       "sha256": "ddfdec73fb4b0eedce5fc4de09de9ba14d2ddbfbf67e42372903e1510f2d3d65",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/nss-3.102.1-with-nspr-4.35.tar.gz"
     },
@@ -5580,7 +5861,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libodfgen-0.1.8.tar.xz"
     },
@@ -5592,7 +5874,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/onlineupdate-c003be8b9727672e7d30972983b375f4c200233f-2.tar.xz"
     },
@@ -5603,7 +5886,8 @@
       "sha256": "c065f04aad42737aebd60b2fe4939704ac844266bc0aeaa1609f0cad987be516",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/openldap-2.6.10.tgz"
     },
@@ -5634,7 +5918,8 @@
       "sha256": "d80c34f5cf902dccf1f1b5df5ebb86d0392e37049e5d73df1b3abae72e4ffe8b",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/openssl-3.0.18.tar.gz"
     },
@@ -5655,7 +5940,8 @@
       "sha256": "69ed26a00d4aaa7688e62a6e003cbc81928521a45e96605e53365aa499719e39",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/liborcus-0.19.2.tar.xz"
     },
@@ -5667,7 +5953,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libpagemaker-0.0.4.tar.xz"
     },
@@ -5678,7 +5965,8 @@
       "sha256": "59d5df3b38312b069d96a8de9d4f8d7f44a29835c9dc82bd792ea02be86c4e49",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/pdfium-6764.tar.bz2"
     },
@@ -5709,7 +5997,8 @@
       "sha256": "ea1480efada2fd948bc75366f7c349e1c96d3297d09a3fe62626e38e234a625e",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/pixman-0.42.2.tar.gz"
     },
@@ -5720,7 +6009,8 @@
       "sha256": "425ed4d4515a093bdcdbbaac6876f20617451edc710df6a4fd6c45dd67eb418d",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/poppler-25.08.0.tar.xz"
     },
@@ -5742,7 +6032,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/poppler-data-0.4.12.tar.gz"
     },
@@ -5753,7 +6044,8 @@
       "sha256": "727e9e334bc1a31940df808259f69fe47a59f6d42174b22ae62d67fe7a01ad80",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/postgresql-14.19.tar.bz2"
     },
@@ -5784,7 +6076,8 @@
       "sha256": "c8f4a596572201d81dd7df91f70e177e19a70f1d489968b54b5fbbf29a97c076",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/Python-3.10.19.tar.xz"
     },
@@ -5805,7 +6098,8 @@
       "sha256": "e137b6b110120a52c98edd02ebdc4095ee08d0d5295a94316a981750095a945c",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libqxp-0.0.2.tar.xz"
     },
@@ -5817,7 +6111,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/raptor2-2.0.16.tar.gz"
     },
@@ -5829,7 +6124,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/1f5def51ca0026cd192958ef07228b52-rasqal-0.9.33.tar.gz"
     },
@@ -5841,7 +6137,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/e5be03eda13ef68aabab6e42aa67715e-redland-1.0.17.tar.gz"
     },
@@ -5862,7 +6159,8 @@
       "sha256": "5892ca6796f7a2a93d580832e907e849b19d980b40d326a283b18877ab6de0c5",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/librevenge-0.0.5.tar.bz2"
     },
@@ -5873,7 +6171,8 @@
       "sha256": "42fce6baf1bf789b62bf938b8e8ec18a1ac92c989dd6e7221e9531454cbd97fa",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/rhino-1.7.15.zip"
     },
@@ -5904,7 +6203,8 @@
       "sha256": "53f55303821158b6de9e6b90f1cc3a548611a7e430c1a0883ff159a8db89677d",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/skia-m130-3c64459d5df2fa9794b277f0959ed8a92552bf4c.tar.xz"
     },
@@ -5935,7 +6235,8 @@
       "sha256": "f94fb0ad8216f97127bedef163a45886b43c62deac5e5b0f5e628e234220c8db",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libstaroffice-0.0.7.tar.xz"
     },
@@ -5947,7 +6248,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/twaindsm_2.4.1.orig.tar.gz"
     },
@@ -5968,7 +6270,8 @@
       "sha256": "b4098ffbf4dcb9e71213fa0acddbd928f27bed30db2d80234813b15d53d0405b",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libvisio-0.1.8.tar.xz"
     },
@@ -5980,7 +6283,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libwpd-0.10.3.tar.xz"
     },
@@ -5992,7 +6296,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libwpg-0.3.4.tar.xz"
     },
@@ -6004,7 +6309,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libwps-0.4.14.tar.xz"
     },
@@ -6025,7 +6331,8 @@
       "sha256": "952b626ad3f3be1a4598622dab52fdab2a8604d0837c1b00589f3637535af92f",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/xmlsec1-1.3.6.tar.gz"
     },
@@ -6037,7 +6344,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/a7983f859eafb2677d7ff386a023bc40-xsltml_2.1.2.zip"
     },
@@ -6058,7 +6366,8 @@
       "sha256": "38ef96b8dfe510d42707d9c781877914792541133e1870841463bfa73f883e32",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/zlib-1.3.1.tar.xz"
     },
@@ -6080,7 +6389,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/libzmf-0.0.2.tar.xz"
     },
@@ -6102,7 +6412,8 @@
       "attach": true,
       "binaryArchives": [
         "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
-        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660"
+        "f9877032fd908beb9c0ddf06df4af5c2e85f419c42e14876c4cce5aae5fb2660",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/zxcvbn-c-2.6.tar.gz"
     },
@@ -6113,7 +6424,8 @@
       "sha256": "02078ae15f19f9d423a441f205b1d1bee32349ddda7467e2c84e8f08876f8635",
       "attach": true,
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://dev-www.libreoffice.org/src/zxing-cpp-2.2.1.tar.gz"
     },
@@ -6134,7 +6446,8 @@
       "attach": true,
       "notes": "Upstream checksums: https://downloadarchive.documentfoundation.org/libreoffice/old/25.2.7.2/src/libreoffice-help-25.2.7.2.tar.xz.mirrorlist",
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://downloadarchive.documentfoundation.org/libreoffice/old/25.2.7.2/src/libreoffice-help-25.2.7.2.tar.xz",
       "filename": "libreoffice-help-25.2.7.2.tar.xz"
@@ -6156,7 +6469,8 @@
       "attach": true,
       "notes": "Upstream checksums: https://downloadarchive.documentfoundation.org/libreoffice/old/25.2.7.2/src/libreoffice-translations-25.2.7.2.tar.xz.mirrorlist",
       "binaryArchives": [
-        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456"
+        "5ef9d90cd03b950f42f836d158ee67162ba51a686a759856207034d2c634b456",
+        "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
       ],
       "upstreamUrl": "https://downloadarchive.documentfoundation.org/libreoffice/old/25.2.7.2/src/libreoffice-translations-25.2.7.2.tar.xz",
       "filename": "libreoffice-translations-25.2.7.2.tar.xz"

@@ -156,3 +156,51 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
           compression-level: 0
+
+  libreoffice-check:
+    if: contains(github.event.head_commit.message, '[check libreoffice]')
+    # A real Intel Mac: the configured, unchanged Document Foundation disk image
+    # must match its checksum, be signed and notarized, declare the configured
+    # minimum macOS, and convert a document after being copied the way the app
+    # installs it (into ~/Applications, no administrator password).
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Machine
+        run: |
+          uname -m
+          sw_vers
+          sysctl -n machdep.cpu.brand_string
+      - name: Check the official Intel disk image and convert a document
+        run: |
+          read -r URL SHA MIN < <(python3 -c "import json; c=json.load(open('tools-bundle/bundle.config.json')); p=c['tools']['libreoffice']['platforms']['mac_x86_64']; u=c['upstream'][p['package']['upstream']]; print(u['url'], u['sha256'], p['minimumOS'])")
+          curl -fsSL -o "$RUNNER_TEMP/lo.dmg" "$URL"
+          echo "$SHA  $RUNNER_TEMP/lo.dmg" | shasum -a 256 -c
+          curl -fsSL "$URL.sha256" | tee "$RUNNER_TEMP/published.sha256"
+          test "$(cut -d' ' -f1 "$RUNNER_TEMP/published.sha256")" = "$SHA"
+          MOUNT=$(hdiutil attach -nobrowse -readonly -noautoopen -plist "$RUNNER_TEMP/lo.dmg" | python3 -c "import plistlib,sys; print([e['mount-point'] for e in plistlib.load(sys.stdin.buffer)['system-entities'] if 'mount-point' in e][0])")
+          APP="$MOUNT/LibreOffice.app"
+          ls "$MOUNT"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist"
+          ACTUAL_MIN=$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$APP/Contents/Info.plist")
+          echo "LSMinimumSystemVersion $ACTUAL_MIN, configured $MIN"
+          test "$ACTUAL_MIN" = "$MIN"
+          lipo -archs "$APP/Contents/MacOS/soffice"
+          codesign --verify --deep --strict "$APP"
+          codesign -dv "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier'
+          spctl --assess --type execute -vv "$APP"
+          xcrun stapler validate "$APP"
+          mkdir -p "$HOME/Applications"
+          ditto "$APP" "$HOME/Applications/.LibreOffice.app.installing"
+          hdiutil detach -force "$MOUNT"
+          mv "$HOME/Applications/.LibreOffice.app.installing" "$HOME/Applications/LibreOffice.app"
+          SOFFICE="$HOME/Applications/LibreOffice.app/Contents/MacOS/soffice"
+          "$SOFFICE" --headless --version
+          cd "$RUNNER_TEMP"
+          printf '%s' '{\rtf1\ansi{\b Intel check}\par How to Convert on an Intel Mac.\par}' > sample.rtf
+          "$SOFFICE" --headless --convert-to docx sample.rtf
+          "$SOFFICE" --headless --convert-to pdf sample.docx
+          file sample.docx sample.pdf
+          test -s sample.pdf
+          head -c 5 sample.pdf | grep -q '%PDF-'
