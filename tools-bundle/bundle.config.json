@@ -59,6 +59,21 @@
       "url": "https://downloadarchive.documentfoundation.org/libreoffice/old/25.2.7.2/mac/x86_64/LibreOffice_25.2.7.2_MacOS_x86-64.dmg",
       "filename": "LibreOffice_25.2.7.2_MacOS_x86-64.dmg",
       "sha256": "add4a02e69273fc4dd634145ca418a2cbc6618cf091aa1b6a26652ea51b0687a"
+    },
+    "ffmpeg-mac_x86_64": {
+      "url": "https://github.com/jakemanger/howtoconvert-support/releases/download/tools-2026.11.0/ffmpeg-8.1.1-MacOSX-11.0-x86_64.tar.xz",
+      "filename": "ffmpeg-8.1.1-MacOSX-11.0-x86_64.tar.xz",
+      "sha256": "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
+    },
+    "magick-mac_x86_64": {
+      "url": "https://github.com/jakemanger/howtoconvert-support/releases/download/tools-2026.11.0/imagemagick-7.1.2-35-MacOSX-11.0-x86_64.tar.xz",
+      "filename": "imagemagick-7.1.2-35-MacOSX-11.0-x86_64.tar.xz",
+      "sha256": "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
+    },
+    "pandoc-mac_x86_64": {
+      "url": "https://github.com/jakemanger/howtoconvert-support/releases/download/tools-2026.11.0/pandoc-3.6.2-MacOSX-11.0-x86_64.tar.gz",
+      "filename": "pandoc-3.6.2-MacOSX-11.0-x86_64.tar.gz",
+      "sha256": "443a145b4adc0c31ece1a8c07a3c08d06a1ced92539528ecc04b4b49466d81bf"
     }
   },
   "tools": {
@@ -362,6 +377,100 @@
             "rust-src-1.95.0",
             "ffmpeg-windows-build-source"
           ]
+        },
+        "mac_x86_64": {
+          "version": "8.1.1",
+          "package": {
+            "type": "tar-xz-dir",
+            "upstream": "ffmpeg-mac_x86_64",
+            "dir": "ffmpeg-8.1.1-MacOSX-11.0-x86_64"
+          },
+          "bin": "ffmpeg/ffmpeg",
+          "origin": "Built from pinned FFmpeg and codec sources",
+          "sources": [],
+          "minimumOS": "11.0",
+          "sourceBundle": [
+            "ffmpeg-8.1.1-src",
+            "glib-2.90.1-src",
+            "libImath-3.2.3-src",
+            "libaom-3.15.3-src",
+            "libarchive-3.8.11-src",
+            "libass-0.17.5-src",
+            "libbrotli-1.2.1-src",
+            "libbz2-1.0.8.2-src",
+            "libdav1d-1.5.4-src",
+            "libdeflate-1.26-src",
+            "libexpat-2.10.0-src",
+            "libffi-3.8.0-src",
+            "libfreetype-2.15.0-src",
+            "libfribidi-1.0.18-src",
+            "libgif-6.1.3-src",
+            "libgraphite2-1.3.15-src",
+            "libharfbuzz-15.0.0-src",
+            "libhwy-1.4.0-src",
+            "libiconv-1.19.1-src",
+            "libiconv-1.19.1-fix.diff",
+            "libicu-79.1-src",
+            "libintl-1.0-src",
+            "libjpeg-turbo-3.2.1-src",
+            "libjxl-0.12.0-src",
+            "libjxl-0.12.0-res",
+            "liblcms2-2.19.1-src",
+            "liblz4-1.10.0-src",
+            "liblzma-5.8.4-src",
+            "liblzo-2.10-src",
+            "libmp3lame-4.0-src",
+            "libmpg123-1.33.7-src",
+            "libogg-1.3.6-src",
+            "libopenexr-3.5.3-src",
+            "libopenh264-2.7.0-src",
+            "libopenjpeg-2.5.4-src",
+            "libopenjph-0.32.0-src",
+            "libopenssl-4.1.0-src",
+            "libopus-1.6.1-src",
+            "libpcre2-10.49-src",
+            "libpng-1.6.59-src",
+            "librav1e-0.8.1-src",
+            "librav1e-0.8.1-rust-sources",
+            "libsamplerate-0.2.2-src",
+            "libsdl2-2.32.2-src",
+            "libsodium-1.0.22-src",
+            "libsoxr-0.1.3-src",
+            "libsoxr-0.1.3-fix",
+            "libspeex-1.2.1-src",
+            "libspeexdsp-1.2.1-src",
+            "libsrt-1.5.7-src",
+            "libtheora-1.2.0-src",
+            "libtiff-4.7.2-src",
+            "libunibreak-8.0-src",
+            "libvmaf-3.2.1-src",
+            "libvorbis-1.3.7-src",
+            "libvpx-1.17.0-src",
+            "libwebp-1.6.0-src",
+            "libx264-3222-src",
+            "libx265-4.3-src",
+            "libxml2-2.15.4-src",
+            "libxvid-1.3.7-src",
+            "libz-1.3.2-src",
+            "libzimg-3.0.6-src",
+            "libzmq-4.3.5-src",
+            "libzstd-1.5.7-src",
+            "svt-av1-4.3.0-src",
+            "rust-src-1.92.0",
+            "addr2line-0.25.0",
+            "adler2-2.0.1",
+            "cfg-if-1.0.1",
+            "getopts-0.2.24",
+            "gimli-0.32.0",
+            "hashbrown-0.15.5",
+            "libc-0.2.177",
+            "memchr-2.7.5",
+            "miniz_oxide-0.8.9",
+            "object-0.37.3",
+            "rustc-demangle-0.1.26",
+            "rustc-literal-escaper-0.0.5",
+            "ffmpeg-mac_x86_64-build-sources"
+          ]
         }
       }
     },
@@ -405,6 +514,21 @@
           ],
           "sourceBundle": [
             "pandoc-3.6.2-windows-sources"
+          ]
+        },
+        "mac_x86_64": {
+          "version": "3.6.2",
+          "package": {
+            "type": "tar-gz-dir",
+            "upstream": "pandoc-mac_x86_64",
+            "dir": "pandoc"
+          },
+          "bin": "pandoc/pandoc",
+          "origin": "Built from pinned Pandoc and dependency sources",
+          "sources": [],
+          "minimumOS": "11.0",
+          "sourceBundle": [
+            "pandoc-3.6.2-mac_x86_64-sources"
           ]
         }
       }
@@ -546,6 +670,76 @@
             "imagemagick-7.1.1-47-windows-dependency-zip-source",
             "imagemagick-7.1.1-47-windows-dependency-zlib-source",
             "imagemagick-windows-build-9becc62004467fb3bc65a03d43eee2402f78be71-source"
+          ]
+        },
+        "mac_x86_64": {
+          "version": "7.1.2-35",
+          "package": {
+            "type": "tar-xz-dir",
+            "upstream": "magick-mac_x86_64",
+            "dir": "imagemagick-7.1.2.35-MacOSX-11.0-x86_64"
+          },
+          "bin": "magick/magick",
+          "origin": "Built with LibRaw and without Ghostscript",
+          "sources": [],
+          "minimumOS": "11.0",
+          "sourceBundle": [
+            "fontconfig-2.18.3-src",
+            "glib-2.90.1-src",
+            "imagemagick-7.1.2.35-src.7z",
+            "libImath-3.2.3-src",
+            "libSvtAv1-4.3.0-src",
+            "libaom-3.15.3-src",
+            "libbrotli-1.2.1-src",
+            "libbz2-1.0.8.2-src",
+            "libdav1d-1.5.4-src",
+            "libde265-1.1.3-src",
+            "libdeflate-1.26-src",
+            "libexpat-2.10.0-src",
+            "libffi-3.8.0-src",
+            "libfreetype-2.15.0-src",
+            "libgif-6.1.3-src",
+            "libheif-1.23.7-src",
+            "libhwy-1.4.0-src",
+            "libiconv-1.19.1-src",
+            "libiconv-1.19.1-fix.diff",
+            "libintl-1.0-src",
+            "libjasper-4.2.9-src",
+            "libjpeg-turbo-3.2.1-src",
+            "libjxl-0.12.0-src",
+            "libjxl-0.12.0-res",
+            "liblcms2-2.19.1-src",
+            "liblqr-0.4.3-src",
+            "libltdl-2.6.2-src",
+            "liblzma-5.8.4-src",
+            "libopenexr-3.5.3-src",
+            "libopenjpeg-2.5.4-src",
+            "libopenjph-0.32.0-src",
+            "libpcre2-10.49-src",
+            "libpng-1.6.59-src",
+            "librav1e-0.8.1-src",
+            "librav1e-0.8.1-rust-sources",
+            "libraw-0.22.3-src",
+            "libtiff-4.7.2-src",
+            "libvmaf-3.2.1-src",
+            "libwebp-1.6.0-src",
+            "libx265-4.3-src",
+            "libz-1.3.2-src",
+            "libzstd-1.5.7-src",
+            "rust-src-1.92.0",
+            "addr2line-0.25.0",
+            "adler2-2.0.1",
+            "cfg-if-1.0.1",
+            "getopts-0.2.24",
+            "gimli-0.32.0",
+            "hashbrown-0.15.5",
+            "libc-0.2.177",
+            "memchr-2.7.5",
+            "miniz_oxide-0.8.9",
+            "object-0.37.3",
+            "rustc-demangle-0.1.26",
+            "rustc-literal-escaper-0.0.5",
+            "magick-mac_x86_64-build-sources"
           ]
         }
       }
@@ -1714,6 +1908,261 @@
             "tex-windows-build-source",
             "tex-package-runtime-sources"
           ]
+        },
+        "mac_x86_64": {
+          "version": "2026.10",
+          "package": {
+            "type": "tar-gz-dir",
+            "upstream": "tex-mac-arm64-published-v0",
+            "dir": "tex"
+          },
+          "bin": "tex/bin/universal-darwin/pdflatex",
+          "origin": "Pinned TinyTeX release with matching TeX Live sources and notices",
+          "sources": [],
+          "minimumOS": "11.0",
+          "sourceBundle": [
+            "texlive-build-44aab8f385dea7df-sources",
+            "texlive-libs-cairo-26cf9bb3b54a54d8-sources",
+            "texlive-libs-freetype2-77caa7c9c1265507-sources",
+            "texlive-libs-gd-f1246971f92f75a8-sources",
+            "texlive-libs-gmp-a351fdcd6dc3cbec-sources",
+            "texlive-libs-graphite2-039e3091c66a7784-sources",
+            "texlive-libs-harfbuzz-51f5f45b31e5842a-sources",
+            "texlive-libs-icu-a3f5ffa5669d135f-sources",
+            "texlive-libs-libpaper-5844843e601e0e45-sources",
+            "texlive-libs-libpng-040d0d37a6b97bca-sources",
+            "texlive-libs-lua53-38a2de2af87afa97-sources",
+            "texlive-libs-luajit-5febf923b59b79db-sources",
+            "texlive-libs-mpfi-9d9ea1c2fa9a0d81-sources",
+            "texlive-libs-mpfr-649031b87cca821f-sources",
+            "texlive-libs-pixman-30ae102a7e6b73a9-sources",
+            "texlive-libs-potrace-e94c36b61d0c7fa1-sources",
+            "texlive-libs-pplib-dfdebdd6aca3a4ac-sources",
+            "texlive-libs-teckit-50b1796835ad7d99-sources",
+            "texlive-libs-xpdf-2c05273cd70ac36d-sources",
+            "texlive-libs-zlib-02eea5e90dfbc51b-sources",
+            "texlive-libs-zziplib-2a6242f307ed80e3-sources",
+            "texlive-texk-afm2pl-e191fff10cdcd18f-sources",
+            "texlive-texk-bibtex-x-0e45991194af3cf6-sources",
+            "texlive-texk-chktex-616e6c588cdda192-sources",
+            "texlive-texk-cjkutils-ac49f69d9ccc200d-sources",
+            "texlive-texk-detex-04fc3ef7a89daa1a-sources",
+            "texlive-texk-dtl-794a05749cd3d950-sources",
+            "texlive-texk-dvi2tty-1e57ecc54f7b529d-sources",
+            "texlive-texk-dvidvi-f6b5765532d44748-sources",
+            "texlive-texk-dviljk-7bcae0cd3cf9f416-sources",
+            "texlive-texk-dviout-util-3ea6394fff41f891-sources",
+            "texlive-texk-dvipdfm-x-ba7c1339b5827914-sources",
+            "texlive-texk-dvipng-737db35a4450b4a6-sources",
+            "texlive-texk-dvipos-5238b28c0d44775a-sources",
+            "texlive-texk-dvipsk-76f2f93a44e88b6c-sources",
+            "texlive-texk-dvisvgm-97a22a8777edb046-sources",
+            "texlive-texk-gregorio-82cbb32f125d3f9f-sources",
+            "texlive-texk-gsftopk-bc32a395a33b9183-sources",
+            "texlive-texk-kpathsea-2b9f67b1fca551ae-sources",
+            "texlive-texk-lcdf-typetools-998df6eef4ddb8ee-sources",
+            "texlive-texk-makeindexk-386078b2fdd0f5a8-sources",
+            "texlive-texk-makejvf-7801c29ef6b52626-sources",
+            "texlive-texk-mendexk-7b4097bb4c9f7da5-sources",
+            "texlive-texk-musixtnt-3b58a4e78d5e5b9c-sources",
+            "texlive-texk-ps2pk-4e51d4314731dc90-sources",
+            "texlive-texk-psutils-84598b4b8af9b33f-sources",
+            "texlive-texk-ptexenc-411aba292bb336c2-sources",
+            "texlive-texk-seetexk-0effd16aab54fc0c-sources",
+            "texlive-texk-tests-a41dedf43035328a-sources",
+            "texlive-texk-tex4htk-73b7f4e1560a5b50-sources",
+            "texlive-texk-texlive-24dffbc140fcbde1-sources",
+            "texlive-texk-ttf2pk2-6dd1946bba43049d-sources",
+            "texlive-texk-ttfdump-97b8218952cc34e2-sources",
+            "texlive-texk-upmendex-5e2de77a6481bcd1-sources",
+            "texlive-texk-web2c-b6a7e726a2a6d3ef-sources",
+            "texlive-texk-xdvik-6e588f546bc7d6aa-sources",
+            "texlive-texk-xdvipsk-cde5381a08f2be8b-sources",
+            "texlive-utils-asymptote-bdbf838466d743e6-sources",
+            "texlive-utils-autosp-186f3e2bb7e3f115-sources",
+            "texlive-utils-axodraw2-5ea02f55c1f2a338-sources",
+            "texlive-utils-devnag-13a91103c5bbf4be-sources",
+            "texlive-utils-lacheck-75574306d5379e6f-sources",
+            "texlive-utils-m-tx-261f370bb13a6a47-sources",
+            "texlive-utils-pmx-cee85562a2aa86d1-sources",
+            "texlive-utils-ps2eps-41bf437fe676616e-sources",
+            "texlive-utils-t1utils-331991767e064162-sources",
+            "texlive-utils-texdoctk-ea14c11b1a12565e-sources",
+            "texlive-utils-tpic2pdftex-ab05169eb15c683b-sources",
+            "texlive-utils-vlna-78360ca99916e864-sources",
+            "texlive-utils-xindy-73472439403ea8a4-sources",
+            "texlive-utils-xml2pmx-49ff52c0ae1147e3-sources",
+            "texlive-utils-xpdfopen-4188fd0279902612-sources",
+            "texlive-build-1f96b9d6ee24b18d-sources",
+            "texlive-libs-zlib-835361eb5f6aea2b-sources",
+            "texlive-texk-dvipdfm-x-cb0a27f3545cf051-sources",
+            "texlive-texk-web2c-a280a99e4f141736-sources",
+            "texlive-texk-xdvipsk-af067f3d14328ed2-sources",
+            "texlive-build-ad7f5ec357264d96-sources",
+            "texlive-texk-dvipdfm-x-733637d266366602-sources",
+            "texlive-texk-dvipsk-3331f6ce20d8729b-sources",
+            "texlive-texk-kpathsea-da0647ccdfbfe42a-sources",
+            "texlive-texk-web2c-4d896c6805f3b3d7-sources",
+            "texlive-texk-xdvipsk-8cf8d4b63243fbe0-sources",
+            "texlive-build-05fd9cea0f823c41-sources",
+            "texlive-texk-texlive-853aac280a1a622d-sources",
+            "texlive-texk-web2c-087279626b3aa8da-sources",
+            "texlive-texk-xdvipsk-bea7cf09990ecbde-sources",
+            "texlive-utils-asymptote-623b37b9c99fd7c4-sources",
+            "texlive-build-f350e614b13676ce-sources",
+            "texlive-texk-dvipdfm-x-e63ab14078d60d07-sources",
+            "texlive-texk-dvipsk-6f0cbe3e8f078eaa-sources",
+            "texlive-texk-kpathsea-a5a3929ef2d89477-sources",
+            "texlive-texk-mendexk-b428c24263fa4905-sources",
+            "texlive-texk-ptexenc-8cd404ee8a411e99-sources",
+            "texlive-texk-texlive-76b23722d0b818af-sources",
+            "texlive-texk-upmendex-d40adb008aace966-sources",
+            "texlive-texk-web2c-ead1506cd0d3b998-sources",
+            "texlive-texk-xdvipsk-ad7945e8660b9bd5-sources",
+            "texlive-utils-asymptote-c1d843113b68c880-sources",
+            "amscls.source",
+            "amsfonts.source",
+            "amsmath.source",
+            "atbegshi.source",
+            "atveryend.source",
+            "auxhook.source",
+            "babel.source",
+            "bigintcalc.source",
+            "bitset.source",
+            "bookmark.source",
+            "booktabs.source",
+            "epstopdf-pkg.source",
+            "etexcmds.source",
+            "euenc.source",
+            "filehook.source",
+            "firstaid.source",
+            "float.source",
+            "fontspec.source",
+            "geometry.source",
+            "gettitlestring.source",
+            "graphics.source",
+            "hycolor.source",
+            "hyperref.source",
+            "hyph-utf8.source",
+            "infwarerr.source",
+            "intcalc.source",
+            "kvdefinekeys.source",
+            "kvoptions.source",
+            "kvsetkeys.source",
+            "l3kernel.source",
+            "l3packages.source",
+            "latex.source",
+            "letltxmacro.source",
+            "ltxcmds.source",
+            "lualatex-math.source",
+            "lualibs.source",
+            "luaotfload.source",
+            "mdwtools.source",
+            "natbib.source",
+            "pdfescape.source",
+            "pdftexcmds.source",
+            "psnfss.source",
+            "refcount.source",
+            "rerunfilecheck.source",
+            "stringenc.source",
+            "tools.source",
+            "unicode-math.source",
+            "uniquecounter.source",
+            "xcolor.source",
+            "xkeyval.source",
+            "amscls.doc",
+            "amsfonts.doc",
+            "amsmath.doc",
+            "atbegshi.doc",
+            "atveryend.doc",
+            "auxhook.doc",
+            "babel.doc",
+            "bibtex.doc",
+            "bigintcalc.doc",
+            "bitset.doc",
+            "bookmark.doc",
+            "booktabs.doc",
+            "cm.doc",
+            "dvipdfmx.doc",
+            "dvips.doc",
+            "ec.doc",
+            "epstopdf.doc",
+            "epstopdf-pkg.doc",
+            "etex.doc",
+            "etexcmds.doc",
+            "etoolbox.doc",
+            "euenc.doc",
+            "extractbb.doc",
+            "fancyvrb.doc",
+            "filehook.doc",
+            "firstaid.doc",
+            "float.doc",
+            "fontspec.doc",
+            "framed.doc",
+            "geometry.doc",
+            "gettitlestring.doc",
+            "graphics.doc",
+            "graphics-cfg.doc",
+            "graphics-def.doc",
+            "hycolor.doc",
+            "hyperref.doc",
+            "hyph-utf8.doc",
+            "iftex.doc",
+            "inconsolata.doc",
+            "infwarerr.doc",
+            "intcalc.doc",
+            "kpathsea.doc",
+            "kvdefinekeys.doc",
+            "kvoptions.doc",
+            "kvsetkeys.doc",
+            "l3kernel.doc",
+            "l3packages.doc",
+            "latex.doc",
+            "latex-bin.doc",
+            "latex-fonts.doc",
+            "latexmk.doc",
+            "letltxmacro.doc",
+            "lm.doc",
+            "lm-math.doc",
+            "ltxcmds.doc",
+            "lua-alt-getopt.doc",
+            "lua-uni-algos.doc",
+            "luahbtex.doc",
+            "lualatex-math.doc",
+            "lualibs.doc",
+            "luaotfload.doc",
+            "luatex.doc",
+            "mdwtools.doc",
+            "metafont.doc",
+            "mfware.doc",
+            "modes.doc",
+            "natbib.doc",
+            "pdfescape.doc",
+            "pdftex.doc",
+            "pdftexcmds.doc",
+            "psnfss.doc",
+            "refcount.doc",
+            "rerunfilecheck.doc",
+            "stringenc.doc",
+            "tex.doc",
+            "tex-ini-files.doc",
+            "texlive-scripts.doc",
+            "texlive-scripts-extra.doc",
+            "texlive.infra.doc",
+            "tipa.doc",
+            "tools.doc",
+            "unicode-data.doc",
+            "unicode-math.doc",
+            "uniquecounter.doc",
+            "url.doc",
+            "xcolor.doc",
+            "xetex.doc",
+            "xkeyval.doc",
+            "xunicode.doc",
+            "urw-base35-2005",
+            "tex-2026.10-runtime-sources",
+            "tex-2026.10-build-sources"
+          ]
         }
       }
     }
@@ -1729,7 +2178,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://static.crates.io/crates/addr2line/addr2line-0.25.0.crate"
     },
@@ -1743,7 +2194,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://static.crates.io/crates/adler2/adler2-2.0.1.crate"
     },
@@ -2033,7 +2486,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://static.crates.io/crates/cfg-if/cfg-if-1.0.1.crate"
     },
@@ -2225,7 +2680,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://ffmpeg.org/releases/ffmpeg-8.1.1.tar.xz"
     },
@@ -2332,7 +2788,8 @@
       "attach": true,
       "binaryArchives": [
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/2.18.3/fontconfig-2.18.3.tar.gz"
     },
@@ -2406,7 +2863,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://static.crates.io/crates/getopts/getopts-0.2.24.crate"
     },
@@ -2444,7 +2903,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://static.crates.io/crates/gimli/gimli-0.32.0.crate"
     },
@@ -2458,7 +2919,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://download.gnome.org/sources/glib/2.90/glib-2.90.1.tar.xz"
     },
@@ -2520,7 +2983,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://static.crates.io/crates/hashbrown/hashbrown-0.15.5.crate"
     },
@@ -3046,7 +3511,8 @@
       "attach": true,
       "binaryArchives": [
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-35/ImageMagick-7.1.2-35.7z"
     },
@@ -3359,7 +3825,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/AcademySoftwareFoundation/Imath/archive/refs/tags/v3.2.3.tar.gz"
     },
@@ -3371,7 +3839,8 @@
       "attach": true,
       "binaryArchives": [
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v4.3.0/SVT-AV1-v4.3.0.tar.bz2"
     },
@@ -3385,7 +3854,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://storage.googleapis.com/aom-releases/libaom-3.15.3.tar.gz"
     },
@@ -3397,7 +3868,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://www.libarchive.org/downloads/libarchive-3.8.11.tar.xz"
     },
@@ -3409,7 +3881,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/libass/libass/releases/download/0.17.5/libass-0.17.5.tar.xz"
     },
@@ -3423,7 +3896,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz"
     },
@@ -3437,7 +3912,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/leleliu008/bzip2/archive/refs/tags/1.0.8@2.tar.gz"
     },
@@ -3451,7 +3928,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://static.crates.io/crates/libc/libc-0.2.177.crate"
     },
@@ -3465,7 +3944,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://code.videolan.org/videolan/dav1d/-/archive/1.5.4/dav1d-1.5.4.tar.bz2"
     },
@@ -3477,7 +3958,8 @@
       "attach": true,
       "binaryArchives": [
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/strukturag/libde265/releases/download/v1.1.3/libde265-1.1.3.tar.gz"
     },
@@ -3491,7 +3973,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/ebiggers/libdeflate/archive/refs/tags/v1.26.tar.gz"
     },
@@ -3505,7 +3989,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/libexpat/libexpat/releases/download/R_2_10_0/expat-2.10.0.tar.xz"
     },
@@ -3519,7 +4005,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/libffi/libffi/releases/download/v3.8.0/libffi-3.8.0.tar.gz"
     },
@@ -3533,7 +4021,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://downloads.sourceforge.net/project/freetype/freetype2/2.15.0/freetype-2.15.0.tar.xz"
     },
@@ -3545,7 +4035,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz"
     },
@@ -3559,7 +4050,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://downloads.sourceforge.net/project/giflib/giflib-6.x/giflib-6.1.3.tar.gz"
     },
@@ -3571,7 +4064,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/silnrsi/graphite/releases/download/1.3.15/graphite2-1.3.15.tgz"
     },
@@ -3583,7 +4077,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/harfbuzz/harfbuzz/releases/download/15.0.0/harfbuzz-15.0.0.tar.xz"
     },
@@ -3595,7 +4090,8 @@
       "attach": true,
       "binaryArchives": [
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/strukturag/libheif/releases/download/v1.23.7/libheif-1.23.7.tar.gz"
     },
@@ -3609,7 +4105,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/google/highway/archive/refs/tags/1.4.0.tar.gz"
     },
@@ -3623,7 +4121,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://raw.githubusercontent.com/macports/macports-ports/refs/heads/master/textproc/libiconv/files/patch-utf8mac.diff"
     },
@@ -3637,7 +4137,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://ftp.gnu.org/gnu/libiconv/libiconv-1.19.1.tar.gz"
     },
@@ -3649,7 +4151,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz"
     },
@@ -3663,7 +4166,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://ftp.gnu.org/gnu/gettext/gettext-1.0.tar.gz"
     },
@@ -3675,7 +4180,8 @@
       "attach": true,
       "binaryArchives": [
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/jasper-software/jasper/releases/download/version-4.2.9/jasper-4.2.9.tar.gz"
     },
@@ -3689,7 +4195,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.1/libjpeg-turbo-3.2.1.tar.gz"
     },
@@ -3703,7 +4211,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/webmproject/sjpeg/archive/94e0df6d0f8b44228de5be0ff35efb9f946a13c9.tar.gz"
     },
@@ -3717,7 +4227,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/libjxl/libjxl/archive/refs/tags/v0.12.0.tar.gz"
     },
@@ -3731,7 +4243,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://downloads.sourceforge.net/project/lcms/lcms/2.19.1/lcms2-2.19.1.tar.gz"
     },
@@ -3743,7 +4257,8 @@
       "attach": true,
       "binaryArchives": [
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/carlobaldassi/liblqr/archive/refs/tags/v0.4.3.tar.gz"
     },
@@ -3755,7 +4270,8 @@
       "attach": true,
       "binaryArchives": [
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://ftp.gnu.org/gnu/libtool/libtool-2.6.2.tar.xz"
     },
@@ -3767,7 +4283,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/lz4/lz4/archive/refs/tags/v1.10.0.tar.gz"
     },
@@ -3781,7 +4298,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/tukaani-project/xz/releases/download/v5.8.4/xz-5.8.4.tar.gz"
     },
@@ -3793,7 +4312,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://www.oberhumer.com/opensource/lzo/download/lzo-2.10.tar.gz"
     },
@@ -3805,7 +4325,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://downloads.sourceforge.net/project/lame/lame/4.0/lame-4.0.tar.gz"
     },
@@ -3817,7 +4338,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://www.mpg123.de/download/mpg123-1.33.7.tar.bz2"
     },
@@ -3829,7 +4351,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/xiph/ogg/releases/download/v1.3.6/libogg-1.3.6.tar.gz"
     },
@@ -3843,7 +4366,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/AcademySoftwareFoundation/openexr/archive/refs/tags/v3.5.3.tar.gz"
     },
@@ -3855,7 +4380,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/cisco/openh264/archive/refs/tags/v2.7.0.tar.gz"
     },
@@ -3869,7 +4395,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/uclouvain/openjpeg/archive/refs/tags/v2.5.4.tar.gz"
     },
@@ -3883,7 +4411,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/aous72/OpenJPH/archive/refs/tags/0.32.0.tar.gz"
     },
@@ -3895,7 +4425,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/openssl/openssl/releases/download/openssl-4.1.0/openssl-4.1.0.tar.gz"
     },
@@ -3907,7 +4438,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/xiph/opus/archive/refs/tags/v1.6.1.tar.gz"
     },
@@ -3921,7 +4453,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.bz2"
     },
@@ -3935,7 +4469,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://downloads.sourceforge.net/project/libpng/libpng16/1.6.59/libpng-1.6.59.tar.xz"
     },
@@ -3949,7 +4485,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ]
     },
     "librav1e-0.8.1-src": {
@@ -3962,7 +4500,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/xiph/rav1e/archive/refs/tags/v0.8.1.tar.gz"
     },
@@ -3974,7 +4514,8 @@
       "attach": true,
       "binaryArchives": [
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://www.libraw.org/data/LibRaw-0.22.3.tar.gz"
     },
@@ -6513,7 +7054,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/libsndfile/libsamplerate/archive/0.2.2.tar.gz"
     },
@@ -6525,7 +7067,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/libsdl-org/SDL/releases/download/release-2.32.2/SDL2-2.32.2.tar.gz"
     },
@@ -6537,7 +7080,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.gz"
     },
@@ -6549,7 +7093,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://raw.githubusercontent.com/Homebrew/formula-patches/76868b36263be42440501d3692fd3a258f507d82/libsoxr/arm64_defines.patch"
     },
@@ -6561,7 +7106,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://downloads.sourceforge.net/project/soxr/soxr-0.1.3-Source.tar.xz"
     },
@@ -6573,7 +7119,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/xiph/speex/archive/refs/tags/Speex-1.2.1.tar.gz"
     },
@@ -6585,7 +7132,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/xiph/speexdsp/archive/SpeexDSP-1.2.1.tar.gz"
     },
@@ -6597,7 +7145,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/Haivision/srt/archive/refs/tags/v1.5.7.tar.gz"
     },
@@ -6609,7 +7158,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/xiph/theora/archive/refs/tags/v1.2.0.tar.gz"
     },
@@ -6623,7 +7173,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://download.osgeo.org/libtiff/tiff-4.7.2.tar.gz"
     },
@@ -6635,7 +7187,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/adah1972/libunibreak/releases/download/libunibreak_8_0/libunibreak-8.0.tar.gz"
     },
@@ -6649,7 +7202,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/Netflix/vmaf/archive/refs/tags/v3.2.1.tar.gz"
     },
@@ -6661,7 +7216,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/xiph/vorbis/releases/download/v1.3.7/libvorbis-1.3.7.tar.xz"
     },
@@ -6673,7 +7229,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/webmproject/libvpx/archive/refs/tags/v1.17.0.tar.gz"
     },
@@ -6687,7 +7244,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz"
     },
@@ -6699,7 +7258,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://code.videolan.org/videolan/x264/-/archive/b35605ace3ddf7c1a5d67a2eb553f034aef41d55/x264-b35605ace3ddf7c1a5d67a2eb553f034aef41d55.tar.gz"
     },
@@ -6713,7 +7273,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/Multicorewareinc/x265/releases/download/4.3/x265_4.3.tar.gz"
     },
@@ -6725,7 +7287,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz"
     },
@@ -6737,7 +7300,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://downloads.xvid.com/downloads/xvidcore-1.3.7.tar.bz2"
     },
@@ -6751,7 +7315,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/madler/zlib/releases/download/v1.3.2/zlib-1.3.2.tar.xz"
     },
@@ -6763,7 +7329,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/sekrit-twc/zimg/archive/refs/tags/release-3.0.6.tar.gz"
     },
@@ -6775,7 +7342,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://github.com/zeromq/libzmq/releases/download/v4.3.5/zeromq-4.3.5.tar.gz"
     },
@@ -6789,7 +7357,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://github.com/facebook/zstd/archive/refs/tags/v1.5.7.tar.gz"
     },
@@ -6995,7 +7565,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://static.crates.io/crates/memchr/memchr-2.7.5.crate"
     },
@@ -8204,7 +8776,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://static.crates.io/crates/miniz_oxide/miniz_oxide-0.8.9.crate"
     },
@@ -8254,7 +8828,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://static.crates.io/crates/object/object-0.37.3.crate"
     },
@@ -8443,7 +9019,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://static.rust-lang.org/dist/rust-src-1.92.0.tar.xz"
     },
@@ -8467,7 +9045,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://static.crates.io/crates/rustc-demangle/rustc-demangle-0.1.26.crate"
     },
@@ -8481,7 +9061,9 @@
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
         "8f81a58ad6567af51ec3b6209ebc1fad4ec4264c44205d28091c80b24e3520f4",
         "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
-        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a"
+        "3877117461da793b9c790f7d262c9af16efad0e09f7f17aa5b3c466d8b2a463a",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96",
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
       ],
       "upstreamUrl": "https://static.crates.io/crates/rustc-literal-escaper/rustc-literal-escaper-0.0.5.crate"
     },
@@ -8517,7 +9099,8 @@
       "attach": true,
       "binaryArchives": [
         "d2b802490ca78d57745e64f40cd90d3fbc999470b835fef499aa53e218516bda",
-        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42"
+        "c09c78a6e0efd2d4baea5e5bad85adb222df97167a48e8f54eb06e13547a0f42",
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
       ],
       "upstreamUrl": "https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v4.3.0/SVT-AV1-v4.3.0.tar.bz2"
     },
@@ -9905,6 +10488,39 @@
         "c8f389ee7a7895896cab3c1affb0da2c52dcdbed6f029dc03b6558b692daa2aa",
         "6b5d39fc8a8d7c1941a3591b2c9c8d140e59f82b70de7aa3e6d211c04a92a238"
       ]
+    },
+    "ffmpeg-mac_x86_64-build-sources": {
+      "title": "FFmpeg build sources and notices (mac_x86_64)",
+      "url": "https://github.com/jakemanger/howtoconvert-support/releases/download/tools-2026.11.0/source-ffmpeg-mac_x86_64-build-sources.tar.gz",
+      "filename": "ffmpeg-mac_x86_64-build-sources.tar.gz",
+      "sha256": "94823cebe49f2e769f06d32a5344f3cc5ffa2d0cf0c1e2bd73c48b229c9e665c",
+      "attach": true,
+      "binaryArchives": [
+        "bece8799e123a9ee579eaf012122bf7b463aa05ece269af97c44c0733b3a9c96"
+      ],
+      "includesBuildInstructions": true
+    },
+    "magick-mac_x86_64-build-sources": {
+      "title": "ImageMagick build sources and notices (mac_x86_64)",
+      "url": "https://github.com/jakemanger/howtoconvert-support/releases/download/tools-2026.11.0/source-magick-mac_x86_64-build-sources.tar.gz",
+      "filename": "magick-mac_x86_64-build-sources.tar.gz",
+      "sha256": "20b89ebf9d44ecd9b66e14938ff7a436018e93669f61b18874e934dec0426764",
+      "attach": true,
+      "binaryArchives": [
+        "f71d8d5814864696dadc99887f57748391333ee5e67a6246ce43a2a57257de2d"
+      ],
+      "includesBuildInstructions": true
+    },
+    "pandoc-3.6.2-mac_x86_64-sources": {
+      "title": "Pandoc 3.6.2 sources, dependencies and build instructions (Intel Mac build)",
+      "url": "https://github.com/jakemanger/howtoconvert-support/releases/download/tools-2026.11.0/source-pandoc-3.6.2-mac_x86_64-sources.tar.gz",
+      "filename": "pandoc-3.6.2-mac_x86_64-sources.tar.gz",
+      "sha256": "1203b102a992f51293a1caa8a52d30122dfe6e94f134877fb33f9a4e12b98ec7",
+      "attach": true,
+      "binaryArchives": [
+        "443a145b4adc0c31ece1a8c07a3c08d06a1ced92539528ecc04b4b49466d81bf"
+      ],
+      "includesBuildInstructions": true
     }
   }
 }
