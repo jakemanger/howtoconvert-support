@@ -456,7 +456,9 @@ jobs:
           head -c 5 sample.pdf | grep -q '%PDF-'
 
   package:
-    if: contains(github.event.head_commit.message, '[package]')
+    # [package] assembles, signs and adds the files to the GitHub release;
+    # [package dry] does the same with the builds finished so far and uploads nothing.
+    if: contains(github.event.head_commit.message, '[package]') || contains(github.event.head_commit.message, '[package dry]')
     # Assembles the tools listed in tools-bundle/intel/package.json for
     # mac_x86_64 exactly like the other release files, adds only those entries
     # to the live signed manifest, signs it, and adds the new files to the
@@ -475,6 +477,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Choose the tools
+        env:
+          DRY: ${{ contains(github.event.head_commit.message, '[package dry]') }}
+        run: |
+          # Every tool must be ready for a real run; a dry run leaves out builds not yet finished.
+          TOOLS=$(node -p "const p=require('./tools-bundle/intel/package.json'); p.tools.filter(t => !['ffmpeg','magick','pandoc'].includes(t) || p.builds[t] || process.env.DRY !== 'true').join(',')")
+          for tool in ffmpeg magick pandoc; do
+            if [[ ",$TOOLS," == *",$tool,"* ]] && ! node -e "process.exit(require('./tools-bundle/intel/package.json').builds['$tool'] ? 0 : 1)"; then
+              echo "No finished build recorded for $tool"; exit 1
+            fi
+          done
+          echo "TOOLS=$TOOLS" >> "$GITHUB_ENV"
+          echo "DRY=$DRY" >> "$GITHUB_ENV"
+          echo "Tools: $TOOLS (dry run: $DRY)"
       - name: Fetch the Intel builds
         run: |
           mkdir -p build inputs .bundle-work/downloads
@@ -522,14 +538,13 @@ jobs:
             fi
           fi
           # TeX: the published package's universal TinyTeX, repacked with an Intel notice.
-          if node -e "process.exit(require('./tools-bundle/intel/package.json').tools.includes('tex') ? 0 : 1)" && ! configured tex; then
+          if [[ ",$TOOLS," == *",tex,"* ]] && ! configured tex; then
             node tools-bundle/scripts/add-input-platform.mjs --tool tex --platform mac_x86_64 --like mac_arm64 \
               --input-id tex-mac-arm64-published-v0 --dir tex --minimum-os 11.0
           fi
           git diff --stat
       - name: Assemble the Intel packages
         run: |
-          TOOLS=$(node -p "require('./tools-bundle/intel/package.json').tools.join(',')")
           node tools-bundle/scripts/build-bundle.mjs --check --platform mac_x86_64 --only "$TOOLS"
           node tools-bundle/scripts/build-bundle.mjs --out dist --work .bundle-work --platform mac_x86_64 --only "$TOOLS" \
             --source-dir inputs --source-dir build/ffmpeg/ffmpeg-sources --source-dir build/magick/imagemagick-sources
@@ -582,6 +597,7 @@ jobs:
           path: signed
           retention-days: 30
       - name: Add the new files to the GitHub release
+        if: env.DRY != 'true'
         run: |
           BUNDLE=$(node -p "require('./tools-bundle/bundle.config.json').bundle")
           while read -r file; do
