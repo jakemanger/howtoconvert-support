@@ -179,7 +179,7 @@ jobs:
           echo "$SHA  $RUNNER_TEMP/lo.dmg" | shasum -a 256 -c
           curl -fsSL "$URL.sha256" | tee "$RUNNER_TEMP/published.sha256"
           test "$(cut -d' ' -f1 "$RUNNER_TEMP/published.sha256")" = "$SHA"
-          MOUNT=$(hdiutil attach -nobrowse -readonly -noautoopen -plist "$RUNNER_TEMP/lo.dmg" | python3 -c "import plistlib,sys; print([e['mount-point'] for e in plistlib.load(sys.stdin.buffer)['system-entities'] if 'mount-point' in e][0])")
+          MOUNT=$(hdiutil attach -nobrowse -readonly -noautoopen -plist "$RUNNER_TEMP/lo.dmg" | python3 -c "import plistlib,sys; print([e['mount-point'] for e in plistlib.loads(sys.stdin.buffer.read())['system-entities'] if 'mount-point' in e][0])")
           APP="$MOUNT/LibreOffice.app"
           ls "$MOUNT"
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist"
