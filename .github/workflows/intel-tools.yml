@@ -395,7 +395,8 @@ jobs:
           tar -xzf "$RUNNER_TEMP/tex.tar.gz" -C "$RUNNER_TEMP/tex"
           ROOT="$RUNNER_TEMP/tex/tex"
           ls "$ROOT"
-          python3 tools-bundle/scripts/check-macho.py "$ROOT/bin/universal-darwin" x86_64 11.0 --includes
+          # Metafont (mf) links X Window libraries from /opt/X11 for its display, as upstream ships it.
+          python3 tools-bundle/scripts/check-macho.py "$ROOT/bin/universal-darwin" x86_64 11.0 --includes --allow-load /opt/X11/
           cd "$RUNNER_TEMP"
           printf '%s\n' '\documentclass{article}' '\begin{document}' 'Typeset on an Intel Mac.' '\end{document}' > sample.tex
           "$ROOT/bin/universal-darwin/pdflatex" -interaction=nonstopmode sample.tex

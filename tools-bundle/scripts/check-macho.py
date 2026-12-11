@@ -5,7 +5,8 @@ no load commands that point into the build machine.
     python3 tools-bundle/scripts/check-macho.py PACKAGE_DIR x86_64 11.0
 
 With --includes, universal files pass when they include the architecture, and
-only that architecture's slice is checked.
+only that architecture's slice is checked. --allow-load PREFIX accepts libraries
+loaded from PREFIX (repeatable), for upstream programs known to use them.
 """
 import subprocess
 import sys
@@ -24,8 +25,13 @@ def output(*command):
 
 
 def main():
-    includes = '--includes' in sys.argv
-    root, arch, minimum = [Path(sys.argv[1]), *[value for value in sys.argv[2:] if value != '--includes'][:2]]
+    args, allowed = sys.argv[1:], ['/usr/lib/', '/System/Library/']
+    while '--allow-load' in args:
+        at = args.index('--allow-load')
+        allowed.append(args[at + 1])
+        del args[at:at + 2]
+    includes = '--includes' in args
+    root, arch, minimum = [Path(args[0]), *[value for value in args[1:] if value != '--includes'][:2]]
     problems, checked, newest = [], 0, (0, 0, 0)
     for path in sorted(root.rglob('*')):
         if path.is_symlink() or not path.is_file():
@@ -50,7 +56,7 @@ def main():
                 problems.append(f'{path}: targets macOS {target}, newer than {minimum}')
         for line in output('otool', *slice_args, '-L', str(path)).splitlines()[1:]:
             name = line.strip().split(' (')[0]
-            if name.startswith('/') and not name.startswith(('/usr/lib/', '/System/Library/')):
+            if name.startswith('/') and not name.startswith(tuple(allowed)):
                 problems.append(f'{path}: loads {name}')
     print(f'Checked {checked} Mach-O files: all {"include " if includes else ""}{arch}, newest target macOS {".".join(map(str, newest))}')
     if not checked:
