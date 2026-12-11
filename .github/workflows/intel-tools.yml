@@ -481,20 +481,54 @@ jobs:
             gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$tool-mac_x86_64-build" -D "build/$tool"
             ls "build/$tool"
           done < builds.txt
-      - name: Record the Intel FFmpeg build in the configuration
-        if: hashFiles('build/ffmpeg/ffmpeg-release/artifacts.json') != ''
+      - name: Record the Intel builds in the configuration
+        # Each tool is recorded once: a configuration that already has its
+        # Intel entry (committed after an earlier run) is left as it is.
         run: |
-          node tools-bundle/scripts/add-built-platform.mjs --tool ffmpeg --platform mac_x86_64 --like mac_arm64 \
-            --release-dir build/ffmpeg/ffmpeg-release --sources-dir build/ffmpeg/ffmpeg-sources
-          UPSTREAM=$(node -p "require('./tools-bundle/bundle.config.json').upstream['ffmpeg-mac_x86_64'].filename")
-          cp "build/ffmpeg/ffmpeg-release/$UPSTREAM" ".bundle-work/downloads/$UPSTREAM"
-          cp build/ffmpeg/ffmpeg-release/ffmpeg-build-sources.tar.gz inputs/ffmpeg-mac_x86_64-build-sources.tar.gz
+          mkdir -p release-inputs
+          configured() { node -e "process.exit(require('./tools-bundle/bundle.config.json').tools['$1'].platforms.mac_x86_64 ? 0 : 1)"; }
+          input() { node -p "require('./tools-bundle/bundle.config.json').upstream['$1'].filename"; }
+          if [ -f build/ffmpeg/ffmpeg-release/artifacts.json ] && ! configured ffmpeg; then
+            node tools-bundle/scripts/add-built-platform.mjs --tool ffmpeg --platform mac_x86_64 --like mac_arm64 \
+              --release-dir build/ffmpeg/ffmpeg-release --sources-dir build/ffmpeg/ffmpeg-sources
+            cp "build/ffmpeg/ffmpeg-release/$(input ffmpeg-mac_x86_64)" .bundle-work/downloads/
+            cp "build/ffmpeg/ffmpeg-release/$(input ffmpeg-mac_x86_64)" release-inputs/
+          fi
+          if [ -f build/ffmpeg/ffmpeg-release/ffmpeg-build-sources.tar.gz ]; then
+            cp build/ffmpeg/ffmpeg-release/ffmpeg-build-sources.tar.gz inputs/ffmpeg-mac_x86_64-build-sources.tar.gz
+          fi
+          if [ -f build/magick/imagemagick-release/artifacts.json ] && ! configured magick; then
+            node tools-bundle/scripts/add-built-platform.mjs --tool magick --platform mac_x86_64 --like mac_arm64 \
+              --release-dir build/magick/imagemagick-release --sources-dir build/magick/imagemagick-sources
+            cp "build/magick/imagemagick-release/$(input magick-mac_x86_64)" .bundle-work/downloads/
+            cp "build/magick/imagemagick-release/$(input magick-mac_x86_64)" release-inputs/
+          fi
+          if [ -f build/magick/imagemagick-release/imagemagick-build-sources.tar.gz ]; then
+            cp build/magick/imagemagick-release/imagemagick-build-sources.tar.gz inputs/magick-mac_x86_64-build-sources.tar.gz
+          fi
+          if [ -f build/pandoc/pandoc-3.6.2-MacOSX-11.0-x86_64.tar.gz ]; then
+            cp build/pandoc/pandoc-3.6.2-mac-sources.tar.gz inputs/pandoc-3.6.2-mac_x86_64-sources.tar.gz
+            if ! configured pandoc; then
+              node tools-bundle/scripts/add-input-platform.mjs --tool pandoc --platform mac_x86_64 --like mac_arm64 \
+                --input build/pandoc/pandoc-3.6.2-MacOSX-11.0-x86_64.tar.gz --input-id pandoc-mac_x86_64 --dir pandoc --minimum-os 11.0 \
+                --source inputs/pandoc-3.6.2-mac_x86_64-sources.tar.gz --source-id pandoc-3.6.2-mac_x86_64-sources \
+                --source-title "Pandoc 3.6.2 sources, dependencies and build instructions (Intel Mac build)"
+              cp build/pandoc/pandoc-3.6.2-MacOSX-11.0-x86_64.tar.gz .bundle-work/downloads/
+              cp build/pandoc/pandoc-3.6.2-MacOSX-11.0-x86_64.tar.gz release-inputs/
+            fi
+          fi
+          # TeX: the published package's universal TinyTeX, repacked with an Intel notice.
+          if node -e "process.exit(require('./tools-bundle/intel/package.json').tools.includes('tex') ? 0 : 1)" && ! configured tex; then
+            node tools-bundle/scripts/add-input-platform.mjs --tool tex --platform mac_x86_64 --like mac_arm64 \
+              --input-id tex-mac-arm64-published-v0 --dir tex --minimum-os 11.0
+          fi
+          git diff --stat
       - name: Assemble the Intel packages
         run: |
           TOOLS=$(node -p "require('./tools-bundle/intel/package.json').tools.join(',')")
           node tools-bundle/scripts/build-bundle.mjs --check --platform mac_x86_64 --only "$TOOLS"
           node tools-bundle/scripts/build-bundle.mjs --out dist --work .bundle-work --platform mac_x86_64 --only "$TOOLS" \
-            --source-dir inputs --source-dir build/ffmpeg/ffmpeg-sources
+            --source-dir inputs --source-dir build/ffmpeg/ffmpeg-sources --source-dir build/magick/imagemagick-sources
           ls -l dist | head -20
       - name: Add the Intel entries to the published manifest and sign it
         env:
@@ -534,4 +568,15 @@ jobs:
             [ -n "$file" ] || continue
             gh release upload "$BUNDLE" "$file" -R "$GITHUB_REPOSITORY"
           done < signed/new-files.txt
+          # The Intel build inputs the configuration names, so later assemblies can fetch them.
+          for file in release-inputs/*; do
+            [ -f "$file" ] || continue
+            name=$(basename "$file")
+            existing=$(awk -F'\t' -v n="$name" '$1 == n {print $2}' assets.tsv)
+            if [ -n "$existing" ]; then
+              [ "$existing" = "$(wc -c < "$file" | tr -d ' ')" ] || { echo "$name is on the release with other contents"; exit 1; }
+              continue
+            fi
+            gh release upload "$BUNDLE" "$file" -R "$GITHUB_REPOSITORY"
+          done
           gh release view "$BUNDLE" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets|length'

@@ -1,4 +1,4 @@
 {
-  "tools": ["ffmpeg", "libreoffice"],
+  "tools": ["ffmpeg", "magick", "pandoc", "libreoffice", "tex"],
   "builds": {}
 }
