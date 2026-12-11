@@ -1,6 +1,9 @@
 {
   "version": "7.1.2-35",
   "minimumMacOS": "14.0",
+  "minimumMacOSByArch": {
+    "x86_64": "11.0"
+  },
   "formulaRepository": "https://github.com/leleliu008/xcpkg-formula-repository-official-core",
   "formulaCommit": "8d65dc3e03a9fd8e681003ea19163172c7f4c78f",
   "xcpkgSourceCommit": "a8a5363d81dff2a76355663d5fdbeef96f2ea0ee",

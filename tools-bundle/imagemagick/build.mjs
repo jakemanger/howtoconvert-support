@@ -16,6 +16,8 @@ function option(name, fallback) {
 }
 const arch = option('--arch', process.arch === 'arm64' ? 'arm64' : 'x86_64');
 if (process.platform !== 'darwin' || !['arm64', 'x86_64'].includes(arch)) throw new Error('Requires macOS; --arch arm64 or x86_64');
+// Intel packages target older macOS releases that Intel Macs still run.
+const minimumMacOS = lock.minimumMacOSByArch?.[arch] ?? lock.minimumMacOS;
 const work = path.resolve(option('--work', '.imagemagick-work'));
 const output = path.resolve(option('--out', 'dist/imagemagick'));
 const xcpkgHome = path.join(work, 'xcpkg');
@@ -68,7 +70,7 @@ for (const patch of ['xcpkg-relocation.patch', 'xcpkg-macos-cross.patch']) {
     if (applied.status !== 0) throw new Error(`Cannot apply ${patch} to this xcpkg installation`);
   }
 }
-const spec = `MacOSX-${lock.minimumMacOS}-${arch}/imagemagick`;
+const spec = `MacOSX-${minimumMacOS}-${arch}/imagemagick`;
 if (args.includes('--prepare-only')) {
   console.log(`Prepared ${spec}`);
   process.exit(0);
@@ -80,7 +82,7 @@ if (!run(rustc, ['--version'], true).startsWith(`rustc ${lock.rustVersion} `)) {
 run(xcpkg, ['install', spec, '--profile=release', '-K']);
 // Relocation changes Mach-O load commands. Refresh only local ad-hoc signatures;
 // no Apple account, signing certificate or notarization service is used.
-const installed = path.join(xcpkgHome, 'installed', `MacOSX-${lock.minimumMacOS}-${arch}`, 'imagemagick');
+const installed = path.join(xcpkgHome, 'installed', `MacOSX-${minimumMacOS}-${arch}`, 'imagemagick');
 async function signMachO(directory) {
   for (const entry of await fs.readdir(directory, { withFileTypes: true })) {
     const filename = path.join(directory, entry.name);
@@ -97,7 +99,7 @@ async function signMachO(directory) {
 }
 // A cached ImageMagick can outlive a rebuilt codec. Refresh its private copy
 // so incremental packaging uses the same encoder as a clean build.
-const codecDirectory = path.join(xcpkgHome, 'installed', `MacOSX-${lock.minimumMacOS}-${arch}`, 'libx265/lib');
+const codecDirectory = path.join(xcpkgHome, 'installed', `MacOSX-${minimumMacOS}-${arch}`, 'libx265/lib');
 for (const entry of await fs.readdir(codecDirectory, { withFileTypes: true })) {
   if (entry.isFile() && /^libx265\.[0-9]+\.dylib$/.test(entry.name)) {
     const destination = path.join(installed, '.xcpkg/dependencies/lib', entry.name);
@@ -149,4 +151,4 @@ try {
   run(path.join(installed, 'bin/magick'), ['-size', '32x32', 'gradient:red-blue', '-depth', '16', highDepthSample]);
   run(path.join(installed, 'bin/magick'), [highDepthSample, 'null:']);
 } finally { await fs.rm(highDepthSample, { force: true }); }
-run(xcpkg, ['bundle', spec, '.tar.xz', '-o', path.join(output, `imagemagick-${lock.version}-MacOSX-${lock.minimumMacOS}-${arch}.tar.xz`)]);
+run(xcpkg, ['bundle', spec, '.tar.xz', '-o', path.join(output, `imagemagick-${lock.version}-MacOSX-${minimumMacOS}-${arch}.tar.xz`)]);

@@ -24,6 +24,12 @@ Use `--xcpkg /path/to/xcpkg` for an existing xcpkg 0.30.0 installation. When usi
 Apple's Command Line Tools, apply `xcpkg-command-line-tools.patch` to the pinned
 xcpkg source before building it with its documented CMake dependencies.
 
+Intel packages target macOS 11 or newer (`minimumMacOSByArch` in
+`build.lock.json`), so the Intel archive is named `...-MacOSX-11.0-x86_64.tar.xz`;
+Apple silicon packages target macOS 14. The Intel release was cross-built on an
+Apple silicon GitHub runner by `.github/workflows/intel-tools.yml`, the same way
+as FFmpeg's (see `tools-bundle/ffmpeg/README.md`).
+
 Collect the matching sources and notices, then package the release:
 
 ```sh

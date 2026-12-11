@@ -157,6 +157,250 @@ jobs:
           retention-days: 14
           compression-level: 0
 
+  imagemagick:
+    if: contains(github.event.head_commit.message, '[build imagemagick]')
+    # The same cross-build as FFmpeg's, from tools-bundle/imagemagick.
+    runs-on: macos-15
+    timeout-minutes: 330
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Machine
+        run: |
+          sw_vers
+          xcodebuild -version
+          sysctl -n hw.ncpu hw.memsize
+          df -h /
+      - name: Rosetta for the Intel checks
+        run: |
+          sudo softwareupdate --install-rosetta --agree-to-license || true
+          arch -x86_64 /usr/bin/true
+      - name: Rust 1.92.0 with the Intel target
+        # The image's rustup comes from Homebrew; build.mjs expects rustup's
+        # own proxies in ~/.cargo/bin.
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --default-toolchain none --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          "$HOME/.cargo/bin/rustup" toolchain install 1.92.0 --profile minimal --component rust-src,rust-docs
+          "$HOME/.cargo/bin/rustup" target add x86_64-apple-darwin --toolchain 1.92.0
+          "$HOME/.cargo/bin/rustc" +1.92.0 --version --verbose
+      - name: Build xcpkg 0.30.0 from its pinned source
+        # The pinned bootstrap download no longer matches its checksum, so
+        # build.lock.json's xcpkgSourceCommit is built instead.
+        run: |
+          brew install cmake ninja pkg-config jansson libyaml libgit2 libarchive curl openssl@3 zlib
+          COMMIT=$(node -p "require('./tools-bundle/imagemagick/build.lock.json').xcpkgSourceCommit")
+          SRC="$RUNNER_TEMP/xcpkg-src"
+          git init -q "$SRC"
+          git -C "$SRC" fetch -q --depth 1 https://github.com/leleliu008/xcpkg "$COMMIT"
+          git -C "$SRC" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$SRC" rev-parse HEAD)" = "$COMMIT"
+          PREFIXES=""
+          for formula in openssl@3 curl libarchive zlib libgit2 jansson libyaml; do
+            PREFIXES="$PREFIXES;$(brew --prefix "$formula")"
+          done
+          cmake -S "$SRC" -B "$RUNNER_TEMP/xcpkg-build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/xcpkg" -DCMAKE_PREFIX_PATH="${PREFIXES#;}"
+          cmake --build "$RUNNER_TEMP/xcpkg-build"
+          cmake --install "$RUNNER_TEMP/xcpkg-build"
+          test "$("$RUNNER_TEMP/xcpkg/bin/xcpkg" --version)" = 0.30.0
+          echo "XCPKG=$RUNNER_TEMP/xcpkg/bin/xcpkg" >> "$GITHUB_ENV"
+      - name: Restore finished packages from an earlier attempt
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .imagemagick-work/xcpkg/installed
+            .imagemagick-work/xcpkg/downloads
+            .imagemagick-work/uppm
+            ~/.cargo/registry/cache
+          key: imagemagick-x86_64-${{ hashFiles('tools-bundle/imagemagick/*.yml', 'tools-bundle/imagemagick/*.patch', 'tools-bundle/imagemagick/build.lock.json') }}-${{ github.run_id }}
+          restore-keys: imagemagick-x86_64-${{ hashFiles('tools-bundle/imagemagick/*.yml', 'tools-bundle/imagemagick/*.patch', 'tools-bundle/imagemagick/build.lock.json') }}-
+      - name: Set up xcpkg's core with the pinned install script
+        # xcpkg install creates its core on first use, after build.mjs would
+        # patch core/xcpkg-install. These are the same steps as
+        # setup_core_tools() in the pinned src/impl/install.c, from the same
+        # pinned sources it embeds; xcpkg skips its own setup once core/ok exists.
+        env:
+          XCPKG_HOME: ${{ github.workspace }}/.imagemagick-work/xcpkg
+        run: |
+          SRC="$RUNNER_TEMP/xcpkg-src/core"
+          CORE="$XCPKG_HOME/core"
+          mkdir -p "$CORE"
+          curl -fsSL -o "$CORE/cacert.pem" https://curl.se/ca/cacert.pem
+          install -m 755 "$SRC/xcpkg-install" "$CORE/xcpkg-install"
+          for name in wrapper-native-cc wrapper-native-c++ wrapper-native-objc wrapper-target-cc wrapper-target-c++ wrapper-target-objc; do
+            /usr/bin/cc -std=c99 -Os -Wl,-S -flto -o "$CORE/$name" "$SRC/$name.c"
+          done
+          printf '%s' "$("$XCPKG" --version)" > "$CORE/ok"
+          ls -la "$CORE"
+      - name: Build ImageMagick for Intel Macs
+        run: node tools-bundle/imagemagick/build.mjs --arch x86_64 --xcpkg "$XCPKG" --work .imagemagick-work --out dist/imagemagick
+      - name: Keep finished packages for a retry
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .imagemagick-work/xcpkg/installed
+            .imagemagick-work/xcpkg/downloads
+            .imagemagick-work/uppm
+            ~/.cargo/registry/cache
+          key: imagemagick-x86_64-${{ hashFiles('tools-bundle/imagemagick/*.yml', 'tools-bundle/imagemagick/*.patch', 'tools-bundle/imagemagick/build.lock.json') }}-${{ github.run_id }}
+      - name: Collect sources and notices, then package
+        run: |
+          rm -rf .imagemagick-work/xcpkg/run
+          df -h /
+          python3 tools-bundle/imagemagick/collect-sources.py --work .imagemagick-work --out dist/imagemagick-sources --xcpkg "$XCPKG"
+          RUSTUP_TOOLCHAIN=1.92.0 python3 tools-bundle/imagemagick/collect-notices.py --sources dist/imagemagick-sources --out dist/imagemagick-notices
+          ARCHIVE=$(ls dist/imagemagick/imagemagick-*-x86_64.tar.xz)
+          python3 tools-bundle/imagemagick/prepare-release.py --archive "$ARCHIVE" \
+            --sources dist/imagemagick-sources --notices dist/imagemagick-notices --out dist/imagemagick-release
+          echo "--- source-index.json"
+          cat dist/imagemagick-sources/source-index.json
+      - name: Check the Intel package
+        run: |
+          MIN=$(node -p "require('./tools-bundle/imagemagick/build.lock.json').minimumMacOSByArch.x86_64")
+          ARCHIVE=$(ls dist/imagemagick-release/imagemagick-*-x86_64.tar.xz)
+          mkdir -p "$RUNNER_TEMP/check"
+          tar -xJf "$ARCHIVE" -C "$RUNNER_TEMP/check"
+          ROOT=$(ls -d "$RUNNER_TEMP"/check/imagemagick-*)
+          file "$ROOT/bin/magick"
+          lipo -info "$ROOT/bin/magick"
+          otool -L "$ROOT/bin/magick"
+          python3 tools-bundle/scripts/check-macho.py "$ROOT" x86_64 "$MIN"
+          "$ROOT/magick" -version
+          cd "$RUNNER_TEMP"
+          "$ROOT/magick" -size 320x240 gradient:red-blue -quality 90 sample.jpg
+          "$ROOT/magick" sample.jpg sample.png
+          "$ROOT/magick" sample.png -define icon:auto-resize=64,32,16 sample.ico
+          "$ROOT/magick" sample.png -quality 60 sample.heic
+          "$ROOT/magick" sample.heic sample-from-heic.png
+          "$ROOT/magick" sample.png sample.webp
+          "$ROOT/magick" sample.png sample.avif
+          "$ROOT/magick" identify sample.jpg sample.png sample.ico sample.heic sample-from-heic.png sample.webp sample.avif
+          file sample.*
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: magick-mac_x86_64-build
+          path: |
+            dist/imagemagick-release
+            dist/imagemagick-sources
+            dist/imagemagick-notices
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+
+  pandoc:
+    if: contains(github.event.head_commit.message, '[build pandoc]')
+    # tools-bundle/pandoc/build.py on a real Intel Mac, with its pinned Intel
+    # Stack and GHC, packaged with the same files as the Apple silicon input.
+    runs-on: macos-15-intel
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Machine
+        run: |
+          uname -m
+          sw_vers
+          sysctl -n hw.ncpu hw.memsize
+          df -h /
+      - name: Restore the compiler and finished packages from an earlier attempt
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .pandoc-work/downloads
+            .pandoc-work/toolchain
+            .pandoc-work/stack-root
+          key: pandoc-x86_64-${{ hashFiles('tools-bundle/pandoc/sources.lock.json', 'tools-bundle/pandoc/stack.yaml', 'tools-bundle/pandoc/stack.yaml.lock') }}-${{ github.run_id }}
+          restore-keys: pandoc-x86_64-${{ hashFiles('tools-bundle/pandoc/sources.lock.json', 'tools-bundle/pandoc/stack.yaml', 'tools-bundle/pandoc/stack.yaml.lock') }}-
+      - name: Build Pandoc for Intel Macs
+        run: python3 tools-bundle/pandoc/build.py --work .pandoc-work --jobs 4
+      - name: Keep the compiler and finished packages for a retry
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .pandoc-work/downloads
+            .pandoc-work/toolchain
+            .pandoc-work/stack-root
+          key: pandoc-x86_64-${{ hashFiles('tools-bundle/pandoc/sources.lock.json', 'tools-bundle/pandoc/stack.yaml', 'tools-bundle/pandoc/stack.yaml.lock') }}-${{ github.run_id }}
+      - name: Package with the same files as the Apple silicon input
+        run: |
+          OUT=.pandoc-work/output
+          ls -la "$OUT"
+          STAGE="$RUNNER_TEMP/pandoc-input"
+          mkdir -p "$STAGE/pandoc/share/man/man1" dist/pandoc-release
+          cp "$OUT/pandoc" "$OUT/COPYING.md" "$OUT/NOTICE.md" "$OUT/GPL-3.0.txt" "$OUT/GFDL-1.3.txt" "$STAGE/pandoc/"
+          cp -R "$OUT/licenses" "$STAGE/pandoc/licenses"
+          find .pandoc-work/sources -path '*/pandoc-cli/man/*.1' -exec cp {} "$STAGE/pandoc/share/man/man1/" \;
+          curl -fsSL -o "$RUNNER_TEMP/arm64-input.tar.gz" https://github.com/jakemanger/howtoconvert-support/releases/download/tools-2026.10.0/pandoc-3.6.2-MacOSX-11.0-arm64.tar.gz
+          echo "f97d1c0432d0250da0dac3ceeffc10ed2d72f9bc0bd8634e63b974bd52e7ac42  $RUNNER_TEMP/arm64-input.tar.gz" | shasum -a 256 -c
+          tar -tzf "$RUNNER_TEMP/arm64-input.tar.gz" | sed 's:/$::' | sort > "$RUNNER_TEMP/arm64.txt"
+          (cd "$STAGE" && find pandoc | sort) > "$RUNNER_TEMP/intel.txt"
+          diff "$RUNNER_TEMP/arm64.txt" "$RUNNER_TEMP/intel.txt"
+          tar -C "$STAGE" -czf dist/pandoc-release/pandoc-3.6.2-MacOSX-11.0-x86_64.tar.gz pandoc
+          python3 tools-bundle/pandoc/collect-sources.py --output "$RUNNER_TEMP/pandoc-sources" --archive dist/pandoc-release/pandoc-3.6.2-mac-sources.tar.gz
+          cp "$OUT/dependencies.json" "$OUT/linked-libraries.txt" "$OUT/load-commands.txt" dist/pandoc-release/
+          (cd dist/pandoc-release && shasum -a 256 *.tar.gz)
+          echo "Apple silicon source archive: 40359988ddc6662ea8ec2ca37f3fb946a0e109fdd1f723bc0f5dd5e2ec748514"
+      - name: Check the Intel package
+        run: |
+          mkdir -p "$RUNNER_TEMP/check"
+          tar -xzf dist/pandoc-release/pandoc-3.6.2-MacOSX-11.0-x86_64.tar.gz -C "$RUNNER_TEMP/check"
+          ROOT="$RUNNER_TEMP/check/pandoc"
+          file "$ROOT/pandoc"
+          lipo -info "$ROOT/pandoc"
+          otool -L "$ROOT/pandoc"
+          python3 tools-bundle/scripts/check-macho.py "$ROOT" x86_64 11.0
+          "$ROOT/pandoc" --version
+          python3 tools-bundle/pandoc/test_conversions.py --pandoc "$ROOT/pandoc" --output "$RUNNER_TEMP/conversions"
+          ls -l "$RUNNER_TEMP/conversions"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pandoc-mac_x86_64-build
+          path: dist/pandoc-release
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0
+
+  tex-check:
+    if: contains(github.event.head_commit.message, '[check tex]')
+    # The TinyTeX input the Apple silicon package was made from holds
+    # universal-darwin programs. On a real Intel Mac they must carry x86_64
+    # code for macOS 11 and typeset a document.
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the TinyTeX input on an Intel Mac
+        run: |
+          uname -m
+          sw_vers
+          curl -fsSL -o "$RUNNER_TEMP/tex.tar.gz" https://github.com/jakemanger/howtoconvert-support/releases/download/tools-2026.10.0/tex-2026.10-darwin-with-notices.tar.gz
+          echo "8ac6dc899f116600394152261bbb82fe00fe19be85f957878f75b221352f7c98  $RUNNER_TEMP/tex.tar.gz" | shasum -a 256 -c
+          mkdir -p "$RUNNER_TEMP/tex"
+          tar -xzf "$RUNNER_TEMP/tex.tar.gz" -C "$RUNNER_TEMP/tex"
+          ROOT="$RUNNER_TEMP/tex/TinyTeX"
+          ls "$ROOT"
+          python3 tools-bundle/scripts/check-macho.py "$ROOT/bin/universal-darwin" x86_64 11.0 --includes
+          cd "$RUNNER_TEMP"
+          printf '%s\n' '\documentclass{article}' '\begin{document}' 'Typeset on an Intel Mac.' '\end{document}' > sample.tex
+          "$ROOT/bin/universal-darwin/pdflatex" -interaction=nonstopmode sample.tex
+          file sample.pdf
+          head -c 5 sample.pdf | grep -q '%PDF-'
+
   libreoffice-check:
     if: contains(github.event.head_commit.message, '[check libreoffice]')
     # A real Intel Mac: the configured, unchanged Document Foundation disk image

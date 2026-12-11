@@ -3,6 +3,9 @@
 no load commands that point into the build machine.
 
     python3 tools-bundle/scripts/check-macho.py PACKAGE_DIR x86_64 11.0
+
+With --includes, universal files pass when they include the architecture, and
+only that architecture's slice is checked.
 """
 import subprocess
 import sys
@@ -21,7 +24,8 @@ def output(*command):
 
 
 def main():
-    root, arch, minimum = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+    includes = '--includes' in sys.argv
+    root, arch, minimum = [Path(sys.argv[1]), *[value for value in sys.argv[2:] if value != '--includes'][:2]]
     problems, checked, newest = [], 0, (0, 0, 0)
     for path in sorted(root.rglob('*')):
         if path.is_symlink() or not path.is_file():
@@ -31,9 +35,10 @@ def main():
                 continue
         checked += 1
         archs = output('lipo', '-archs', str(path)).split()
-        if archs != [arch]:
+        if (arch not in archs) if includes else (archs != [arch]):
             problems.append(f'{path}: architectures {archs}')
-        lines = [line.strip() for line in output('otool', '-l', str(path)).splitlines()]
+        slice_args = ['-arch', arch] if len(archs) > 1 and arch in archs else []
+        lines = [line.strip() for line in output('otool', *slice_args, '-l', str(path)).splitlines()]
         targets = [line.split()[1] for line in lines if line.startswith('minos ')]
         targets += [lines[i + 2].split()[1] for i, line in enumerate(lines)
                     if line == 'cmd LC_VERSION_MIN_MACOSX' and i + 2 < len(lines) and lines[i + 2].startswith('version ')]
@@ -43,11 +48,11 @@ def main():
             newest = max(newest, version(target))
             if version(target) > version(minimum):
                 problems.append(f'{path}: targets macOS {target}, newer than {minimum}')
-        for line in output('otool', '-L', str(path)).splitlines()[1:]:
+        for line in output('otool', *slice_args, '-L', str(path)).splitlines()[1:]:
             name = line.strip().split(' (')[0]
             if name.startswith('/') and not name.startswith(('/usr/lib/', '/System/Library/')):
                 problems.append(f'{path}: loads {name}')
-    print(f'Checked {checked} Mach-O files: all {arch}, newest target macOS {".".join(map(str, newest))}')
+    print(f'Checked {checked} Mach-O files: all {"include " if includes else ""}{arch}, newest target macOS {".".join(map(str, newest))}')
     if not checked:
         problems.append('No Mach-O files found')
     if problems:

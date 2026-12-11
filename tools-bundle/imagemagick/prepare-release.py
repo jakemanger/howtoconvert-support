@@ -121,8 +121,10 @@ exec "$MAGICK_HOME/bin/magick" "$@"
         (target / 'index.json').write_text(json.dumps(binary_index, indent=2) + '\n')
         result = output / archive_path.name
         archive_tree(root, result, root.name, 'xz')
+        minimum = re.search(r'-MacOSX-(\d+(?:\.\d+)*)-', archive_path.name)
         return {'filename': result.name, 'sha256': digest(result), 'size': result.stat().st_size,
-                'binaryNotices': len(binary_index['notices']), 'root': root.name}
+                'binaryNotices': len(binary_index['notices']), 'root': root.name,
+                **({'minimumOS': minimum.group(1)} if minimum else {})}
 
 
 def main():
@@ -155,6 +157,12 @@ def main():
         ]
         for name in build_files:
             shutil.copyfile(here / name, root / name)
+        # Intel builds also record how the build tool was prepared and checked.
+        if any(result['filename'].endswith('-x86_64.tar.xz') for result in results):
+            (root / 'tools-bundle/scripts').mkdir(parents=True)
+            shutil.copyfile(here.parent / 'scripts/check-macho.py', root / 'tools-bundle/scripts/check-macho.py')
+            (root / '.github/workflows').mkdir(parents=True)
+            shutil.copyfile(here.parent.parent / '.github/workflows/intel-tools.yml', root / '.github/workflows/intel-tools.yml')
         target = args.out / 'imagemagick-build-sources.tar.gz'
         archive_tree(root, target, 'imagemagick-build', 'gz')
         results.append({'filename': target.name, 'sha256': digest(target), 'size': target.stat().st_size})
