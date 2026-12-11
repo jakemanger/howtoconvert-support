@@ -204,3 +204,88 @@ jobs:
           file sample.docx sample.pdf
           test -s sample.pdf
           head -c 5 sample.pdf | grep -q '%PDF-'
+
+  package:
+    if: contains(github.event.head_commit.message, '[package]')
+    # Assembles the tools listed in tools-bundle/intel/package.json for
+    # mac_x86_64 exactly like the other release files, adds only those entries
+    # to the live signed manifest, signs it, and adds the new files to the
+    # GitHub release. It does not change the live manifest.
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # The key built into How to Convert (src-tauri/tools-bundle.json).
+      APP_PUBLIC_KEY: j93Fszu2l2XpSW7w9KR0dyIFmu2K5XEmaxW1KxoPkvU=
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch the Intel builds
+        run: |
+          mkdir -p build inputs .bundle-work/downloads
+          node -p "Object.entries(require('./tools-bundle/intel/package.json').builds || {}).map(([tool, run]) => tool + ' ' + run).join('\n')" > builds.txt
+          cat builds.txt
+          while read -r tool run; do
+            [ -n "$tool" ] || continue
+            gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$tool-mac_x86_64-build" -D "build/$tool"
+            ls "build/$tool"
+          done < builds.txt
+      - name: Record the Intel FFmpeg build in the configuration
+        if: hashFiles('build/ffmpeg/ffmpeg-release/artifacts.json') != ''
+        run: |
+          node tools-bundle/scripts/add-built-platform.mjs --tool ffmpeg --platform mac_x86_64 --like mac_arm64 \
+            --release-dir build/ffmpeg/ffmpeg-release --sources-dir build/ffmpeg/ffmpeg-sources
+          UPSTREAM=$(node -p "require('./tools-bundle/bundle.config.json').upstream['ffmpeg-mac_x86_64'].filename")
+          cp "build/ffmpeg/ffmpeg-release/$UPSTREAM" ".bundle-work/downloads/$UPSTREAM"
+          cp build/ffmpeg/ffmpeg-release/ffmpeg-build-sources.tar.gz inputs/ffmpeg-mac_x86_64-build-sources.tar.gz
+      - name: Assemble the Intel packages
+        run: |
+          TOOLS=$(node -p "require('./tools-bundle/intel/package.json').tools.join(',')")
+          node tools-bundle/scripts/build-bundle.mjs --check --platform mac_x86_64 --only "$TOOLS"
+          node tools-bundle/scripts/build-bundle.mjs --out dist --work .bundle-work --platform mac_x86_64 --only "$TOOLS" \
+            --source-dir inputs --source-dir build/ffmpeg/ffmpeg-sources
+          ls -l dist | head -20
+      - name: Add the Intel entries to the published manifest and sign it
+        env:
+          TOOLS_MANIFEST_SIGNING_KEY: ${{ secrets.TOOLS_MANIFEST_SIGNING_KEY }}
+          CONFIGURED_PUBLIC_KEY: ${{ vars.TOOLS_MANIFEST_PUBLIC_KEY }}
+        run: |
+          test "$CONFIGURED_PUBLIC_KEY" = "$APP_PUBLIC_KEY"
+          mkdir -p published signed
+          curl -fsSL -o published/manifest.json https://howtoconvert.co/right-click/tools/manifest.json
+          curl -fsSL -o published/manifest.json.sig https://howtoconvert.co/right-click/tools/manifest.json.sig
+          node tools-bundle/scripts/add-platform-entries.mjs add published dist/manifest.json signed --platform mac_x86_64 --public-key "$APP_PUBLIC_KEY"
+          node tools-bundle/scripts/sign-manifest.mjs signed
+          node tools-bundle/scripts/add-platform-entries.mjs verify signed --public-key "$APP_PUBLIC_KEY"
+          diff -u published/manifest.json signed/manifest.json > signed/manifest.diff || true
+          echo "Lines removed from the published manifest: $(grep -c '^-[^-]' signed/manifest.diff || true)"
+          test "$(grep -c '^-[^-]' signed/manifest.diff || true)" = 0
+          cat signed/manifest-diff.json
+          cp published/manifest.json signed/published-manifest.json
+          cp published/manifest.json.sig signed/published-manifest.json.sig
+          cp tools-bundle/bundle.config.json signed/bundle.config.json
+          sha256sum signed/manifest.json signed/published-manifest.json
+      - name: List the release files the new entries need
+        run: |
+          BUNDLE=$(node -p "require('./tools-bundle/bundle.config.json').bundle")
+          gh release view "$BUNDLE" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[]|[.name, (.size|tostring), (.digest // "")]|@tsv' > assets.tsv
+          node tools-bundle/scripts/add-platform-entries.mjs release-files dist published signed assets.tsv > signed/new-files.txt
+          cat signed/new-files.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac_x86_64-manifest
+          path: signed
+          retention-days: 30
+      - name: Add the new files to the GitHub release
+        run: |
+          BUNDLE=$(node -p "require('./tools-bundle/bundle.config.json').bundle")
+          while read -r file; do
+            [ -n "$file" ] || continue
+            gh release upload "$BUNDLE" "$file" -R "$GITHUB_REPOSITORY"
+          done < signed/new-files.txt
+          gh release view "$BUNDLE" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets|length'
