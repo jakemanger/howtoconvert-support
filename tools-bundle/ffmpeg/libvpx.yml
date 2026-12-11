@@ -12,9 +12,17 @@ install: |
         x86_64)  export AS=nasm ;;
     esac
 
+    # libvpx derives -mmacosx-version-min from the Darwin release in --target.
+    case $TARGET_PLATFORM_VERS in
+        11|11.*) LIBVPX_DARWIN=darwin20 ;;
+        12|12.*) LIBVPX_DARWIN=darwin21 ;;
+        13|13.*) LIBVPX_DARWIN=darwin22 ;;
+        *)       LIBVPX_DARWIN=darwin23 ;;
+    esac
+
     run ./configure \
         --prefix=$PACKAGE_INSTALL_DIR \
-        --target=$TARGET_PLATFORM_ARCH-darwin23-gcc \
+        --target=$TARGET_PLATFORM_ARCH-$LIBVPX_DARWIN-gcc \
         --disable-examples \
         --disable-unit-tests \
         --disable-realtime-only \

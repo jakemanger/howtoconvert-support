@@ -1,0 +1,136 @@
+name: Intel Mac conversion tools
+
+# Builds conversion tools for Intel Macs (mac_x86_64) only. It runs on pushes
+# to the intel-tools branch, and the commit message picks the job, e.g.
+# "[build ffmpeg]". Nothing here publishes a release or changes the
+# Apple silicon or Windows entries.
+on:
+  push:
+    branches: [intel-tools]
+
+permissions:
+  contents: read
+
+jobs:
+  ffmpeg:
+    if: contains(github.event.head_commit.message, '[build ffmpeg]')
+    # Cross-builds x86_64 on Apple silicon, as tools-bundle/ffmpeg/README.md
+    # describes; Rosetta runs the Intel binaries for the checks.
+    runs-on: macos-15
+    timeout-minutes: 330
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Machine
+        run: |
+          sw_vers
+          xcodebuild -version
+          sysctl -n hw.ncpu hw.memsize
+          df -h /
+      - name: Rosetta for the Intel checks
+        run: |
+          sudo softwareupdate --install-rosetta --agree-to-license || true
+          arch -x86_64 /usr/bin/true
+      - name: Rust 1.92.0 with the Intel target
+        run: |
+          rustup toolchain install 1.92.0 --profile minimal --component rust-src,rust-docs
+          rustup target add x86_64-apple-darwin --toolchain 1.92.0
+          "${CARGO_HOME:-$HOME/.cargo}/bin/rustc" +1.92.0 --version --verbose
+      - name: Build xcpkg 0.30.0 from its pinned source
+        # The pinned bootstrap download no longer matches its checksum, so
+        # build.lock.json's xcpkgSourceCommit is built instead.
+        run: |
+          brew install cmake ninja pkg-config jansson libyaml libgit2 libarchive curl openssl@3 zlib
+          COMMIT=$(node -p "require('./tools-bundle/ffmpeg/build.lock.json').xcpkgSourceCommit")
+          SRC="$RUNNER_TEMP/xcpkg-src"
+          git init -q "$SRC"
+          git -C "$SRC" fetch -q --depth 1 https://github.com/leleliu008/xcpkg "$COMMIT"
+          git -C "$SRC" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$SRC" rev-parse HEAD)" = "$COMMIT"
+          PREFIXES=""
+          for formula in openssl@3 curl libarchive zlib libgit2 jansson libyaml; do
+            PREFIXES="$PREFIXES;$(brew --prefix "$formula")"
+          done
+          cmake -S "$SRC" -B "$RUNNER_TEMP/xcpkg-build" -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/xcpkg" -DCMAKE_PREFIX_PATH="${PREFIXES#;}"
+          cmake --build "$RUNNER_TEMP/xcpkg-build"
+          cmake --install "$RUNNER_TEMP/xcpkg-build"
+          test "$("$RUNNER_TEMP/xcpkg/bin/xcpkg" --version)" = 0.30.0
+          echo "XCPKG=$RUNNER_TEMP/xcpkg/bin/xcpkg" >> "$GITHUB_ENV"
+      - name: Restore finished packages from an earlier attempt
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .ffmpeg-work/xcpkg/installed
+            .ffmpeg-work/xcpkg/downloads
+            .ffmpeg-work/uppm
+            ~/.cargo/registry/cache
+          key: ffmpeg-x86_64-${{ hashFiles('tools-bundle/ffmpeg/*.yml', 'tools-bundle/ffmpeg/build.lock.json', 'tools-bundle/imagemagick/*.yml', 'tools-bundle/imagemagick/*.patch') }}-${{ github.run_id }}
+          restore-keys: ffmpeg-x86_64-${{ hashFiles('tools-bundle/ffmpeg/*.yml', 'tools-bundle/ffmpeg/build.lock.json', 'tools-bundle/imagemagick/*.yml', 'tools-bundle/imagemagick/*.patch') }}-
+      - name: Build FFmpeg for Intel Macs
+        run: node tools-bundle/ffmpeg/build.mjs --arch x86_64 --xcpkg "$XCPKG" --work .ffmpeg-work --out dist/ffmpeg
+      - name: Keep finished packages for a retry
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .ffmpeg-work/xcpkg/installed
+            .ffmpeg-work/xcpkg/downloads
+            .ffmpeg-work/uppm
+            ~/.cargo/registry/cache
+          key: ffmpeg-x86_64-${{ hashFiles('tools-bundle/ffmpeg/*.yml', 'tools-bundle/ffmpeg/build.lock.json', 'tools-bundle/imagemagick/*.yml', 'tools-bundle/imagemagick/*.patch') }}-${{ github.run_id }}
+      - name: Collect sources and notices, then package
+        run: |
+          rm -rf .ffmpeg-work/xcpkg/run
+          df -h /
+          python3 tools-bundle/ffmpeg/collect-sources.py --work .ffmpeg-work --out dist/ffmpeg-sources --xcpkg "$XCPKG"
+          RUSTUP_TOOLCHAIN=1.92.0 python3 tools-bundle/imagemagick/collect-notices.py --sources dist/ffmpeg-sources --out dist/ffmpeg-notices
+          ARCHIVE=$(ls dist/ffmpeg/ffmpeg-*-x86_64.tar.xz)
+          python3 tools-bundle/ffmpeg/prepare-release.py --archive "$ARCHIVE" \
+            --sources dist/ffmpeg-sources --notices dist/ffmpeg-notices --out dist/ffmpeg-release
+          echo "--- source-index.json"
+          cat dist/ffmpeg-sources/source-index.json
+          echo "--- source archive checksums"
+          (cd dist/ffmpeg-sources && shasum -a 256 $(ls | grep -v -e '^recipes$' -e '^source-index.json$'))
+      - name: Check the Intel package
+        run: |
+          MIN=$(node -p "require('./tools-bundle/ffmpeg/build.lock.json').minimumMacOSByArch.x86_64")
+          ARCHIVE=$(ls dist/ffmpeg-release/ffmpeg-*-x86_64.tar.xz)
+          mkdir -p "$RUNNER_TEMP/check"
+          tar -xJf "$ARCHIVE" -C "$RUNNER_TEMP/check"
+          ROOT=$(ls -d "$RUNNER_TEMP"/check/ffmpeg-*)
+          file "$ROOT/bin/ffmpeg"
+          lipo -info "$ROOT/bin/ffmpeg"
+          otool -L "$ROOT/bin/ffmpeg"
+          python3 tools-bundle/scripts/check-macho.py "$ROOT" x86_64 "$MIN"
+          "$ROOT/ffmpeg" -hide_banner -version
+          node tools-bundle/ffmpeg/verify.mjs "$ROOT"
+          cd "$RUNNER_TEMP"
+          "$ROOT/ffmpeg" -v error -f lavfi -i testsrc2=size=320x240:rate=25 -f lavfi -i sine=frequency=440 -t 2 \
+            -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest -y sample.mp4
+          "$ROOT/ffmpeg" -v error -i sample.mp4 -frames:v 1 -q:v 2 -y sample.jpg
+          "$ROOT/ffmpeg" -v error -i sample.jpg -y sample.png
+          "$ROOT/ffmpeg" -v error -i sample.mp4 -c:v libvpx-vp9 -deadline realtime -c:a libopus -y sample.webm
+          "$ROOT/ffmpeg" -v error -i sample.mp4 -vn -c:a libmp3lame -y sample.mp3
+          "$ROOT/ffprobe" -v error -show_entries stream=codec_name,width,height -of compact sample.png sample.webm sample.mp3
+          file sample.jpg sample.png
+          ls -l sample.*
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ffmpeg-mac_x86_64-build
+          path: |
+            dist/ffmpeg-release
+            dist/ffmpeg-sources
+            dist/ffmpeg-notices
+          if-no-files-found: warn
+          retention-days: 14
+          compression-level: 0

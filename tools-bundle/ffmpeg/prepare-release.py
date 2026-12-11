@@ -19,8 +19,12 @@ archive_tree = helpers['archive_tree']
 digest = helpers['digest']
 
 
+def minimum_macos(arch):
+    return LOCK.get('minimumMacOSByArch', {}).get(arch, LOCK['minimumMacOS'])
+
+
 def prepare_binary(archive_path, notices, index, output):
-    expected = {f'ffmpeg-{LOCK["version"]}-MacOSX-{LOCK["minimumMacOS"]}-{arch}.tar.xz' for arch in ['arm64', 'x86_64']}
+    expected = {f'ffmpeg-{LOCK["version"]}-MacOSX-{minimum_macos(arch)}-{arch}.tar.xz': arch for arch in ['arm64', 'x86_64']}
     if archive_path.name not in expected:
         raise ValueError('Build archive does not match the pinned version and target')
     with tempfile.TemporaryDirectory(dir=output) as temporary:
@@ -63,7 +67,7 @@ def prepare_binary(archive_path, notices, index, output):
         result = output / archive_path.name
         archive_tree(root, result, root.name, 'xz')
         return {'filename': result.name, 'sha256': digest(result), 'size': result.stat().st_size,
-                'binaryNotices': len(binary_index['notices']), 'root': root.name, 'minimumOS': LOCK['minimumMacOS']}
+                'binaryNotices': len(binary_index['notices']), 'root': root.name, 'minimumOS': minimum_macos(expected[archive_path.name])}
 
 
 def main():

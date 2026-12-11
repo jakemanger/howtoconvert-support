@@ -16,6 +16,8 @@ function option(name, fallback) {
 }
 const arch = option('--arch', process.arch === 'arm64' ? 'arm64' : 'x86_64');
 if (process.platform !== 'darwin' || !['arm64', 'x86_64'].includes(arch)) throw new Error('Requires macOS; --arch arm64 or x86_64');
+// Intel packages target older macOS releases that Intel Macs still run.
+const minimumMacOS = lock.minimumMacOSByArch?.[arch] ?? lock.minimumMacOS;
 const work = path.resolve(option('--work', '.ffmpeg-work'));
 const output = path.resolve(option('--out', 'dist/ffmpeg'));
 const xcpkgHome = path.join(work, 'xcpkg');
@@ -76,7 +78,7 @@ for (const patch of ['xcpkg-relocation.patch', 'xcpkg-macos-cross.patch']) {
     if (applied.status !== 0) throw new Error(`Cannot apply ${patch} to this xcpkg installation`);
   }
 }
-const spec = `MacOSX-${lock.minimumMacOS}-${arch}/ffmpeg`;
+const spec = `MacOSX-${minimumMacOS}-${arch}/ffmpeg`;
 if (args.includes('--prepare-only')) {
   console.log(`Prepared ${spec}`);
   process.exit(0);
@@ -97,7 +99,7 @@ if (args.includes('--dependencies-only')) {
 run(xcpkg, ['install', spec, '--profile=release', '-K']);
 // Relocation changes Mach-O load commands. Refresh only local ad-hoc signatures;
 // no Apple account, signing certificate or notarization service is used.
-const installed = path.join(xcpkgHome, 'installed', `MacOSX-${lock.minimumMacOS}-${arch}`, 'ffmpeg');
+const installed = path.join(xcpkgHome, 'installed', `MacOSX-${minimumMacOS}-${arch}`, 'ffmpeg');
 async function signMachO(directory) {
   for (const entry of await fs.readdir(directory, { withFileTypes: true })) {
     const filename = path.join(directory, entry.name);
@@ -123,4 +125,4 @@ for (const codec of ['libx264', 'libx264rgb', 'libx265', 'libvpx', 'libvpx-vp9',
 }
 const filters = run(ffmpeg, ['-hide_banner', '-filters'], true);
 if (!filters.split('\n').some(line => line.trim().split(/\s+/)[1] === 'subtitles')) throw new Error('Missing subtitle renderer');
-run(xcpkg, ['bundle', spec, '.tar.xz', '-o', path.join(output, `ffmpeg-${lock.version}-MacOSX-${lock.minimumMacOS}-${arch}.tar.xz`)]);
+run(xcpkg, ['bundle', spec, '.tar.xz', '-o', path.join(output, `ffmpeg-${lock.version}-MacOSX-${minimumMacOS}-${arch}.tar.xz`)]);
