@@ -185,7 +185,7 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist"
           ACTUAL_MIN=$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$APP/Contents/Info.plist")
           echo "LSMinimumSystemVersion $ACTUAL_MIN, configured $MIN"
-          test "$ACTUAL_MIN" = "$MIN"
+          python3 -c "import sys; v=lambda s: [int(x) for x in s.split('.')] + [0]*(3-len(s.split('.'))); sys.exit(v(sys.argv[1]) != v(sys.argv[2]))" "$ACTUAL_MIN" "$MIN"
           lipo -archs "$APP/Contents/MacOS/soffice"
           codesign --verify --deep --strict "$APP"
           codesign -dv "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier'
