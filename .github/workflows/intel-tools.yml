@@ -79,6 +79,16 @@ jobs:
             ~/.cargo/registry/cache
           key: ffmpeg-x86_64-${{ hashFiles('tools-bundle/ffmpeg/*.yml', 'tools-bundle/ffmpeg/build.lock.json', 'tools-bundle/imagemagick/*.yml', 'tools-bundle/imagemagick/*.patch') }}-${{ github.run_id }}
           restore-keys: ffmpeg-x86_64-${{ hashFiles('tools-bundle/ffmpeg/*.yml', 'tools-bundle/ffmpeg/build.lock.json', 'tools-bundle/imagemagick/*.yml', 'tools-bundle/imagemagick/*.patch') }}-
+      - name: Set up xcpkg's core with the pinned install script
+        # xcpkg setup downloads core/xcpkg-install from xcpkg's master branch;
+        # use the copy from the pinned source commit instead.
+        env:
+          XCPKG_HOME: ${{ github.workspace }}/.ffmpeg-work/xcpkg
+          UPPM_HOME: ${{ github.workspace }}/.ffmpeg-work/uppm
+        run: |
+          "$XCPKG" setup
+          install -m 755 "$RUNNER_TEMP/xcpkg-src/core/xcpkg-install" "$XCPKG_HOME/core/xcpkg-install"
+          ls -la "$XCPKG_HOME/core"
       - name: Build FFmpeg for Intel Macs
         run: node tools-bundle/ffmpeg/build.mjs --arch x86_64 --xcpkg "$XCPKG" --work .ffmpeg-work --out dist/ffmpeg
       - name: Keep finished packages for a retry
