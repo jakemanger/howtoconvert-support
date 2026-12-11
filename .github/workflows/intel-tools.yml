@@ -40,10 +40,14 @@ jobs:
           sudo softwareupdate --install-rosetta --agree-to-license || true
           arch -x86_64 /usr/bin/true
       - name: Rust 1.92.0 with the Intel target
+        # The image's rustup comes from Homebrew; build.mjs expects rustup's
+        # own proxies in ~/.cargo/bin.
         run: |
-          rustup toolchain install 1.92.0 --profile minimal --component rust-src,rust-docs
-          rustup target add x86_64-apple-darwin --toolchain 1.92.0
-          "${CARGO_HOME:-$HOME/.cargo}/bin/rustc" +1.92.0 --version --verbose
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --default-toolchain none --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          "$HOME/.cargo/bin/rustup" toolchain install 1.92.0 --profile minimal --component rust-src,rust-docs
+          "$HOME/.cargo/bin/rustup" target add x86_64-apple-darwin --toolchain 1.92.0
+          "$HOME/.cargo/bin/rustc" +1.92.0 --version --verbose
       - name: Build xcpkg 0.30.0 from its pinned source
         # The pinned bootstrap download no longer matches its checksum, so
         # build.lock.json's xcpkgSourceCommit is built instead.
