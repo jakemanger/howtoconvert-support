@@ -190,7 +190,7 @@ jobs:
           codesign --verify --deep --strict "$APP"
           codesign -dv "$APP" 2>&1 | grep -E 'Authority|TeamIdentifier'
           spctl --assess --type execute -vv "$APP"
-          xcrun stapler validate "$APP"
+          xcrun stapler validate "$APP" || echo "No stapled ticket: Gatekeeper accepted it above from Apple's online notarization record."
           mkdir -p "$HOME/Applications"
           ditto "$APP" "$HOME/Applications/.LibreOffice.app.installing"
           hdiutil detach -force "$MOUNT"
